@@ -149,7 +149,6 @@ class _NavItem extends StatelessWidget {
                 fontSize: 10,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                 color: isSelected ? AppColors.navSelected : AppColors.navUnselected,
-                fontFamily: 'Poppins',
               ),
             ),
           ],

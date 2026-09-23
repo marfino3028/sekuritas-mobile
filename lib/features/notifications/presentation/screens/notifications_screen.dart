@@ -7,7 +7,7 @@ class NotificationsScreen extends StatelessWidget {
   static final List<_NotifItem> _items = [
     _NotifItem(
       icon: Icons.verified_user_rounded,
-      title: 'Selamat datang di Danapathi',
+      title: 'Selamat datang di LiF Investasi',
       body: 'Lengkapi verifikasi & data diri untuk mulai berinvestasi.',
       time: 'Baru saja',
       unread: true,
@@ -55,7 +55,6 @@ class NotificationsScreen extends StatelessWidget {
             fontSize: 18,
             fontWeight: FontWeight.w700,
             color: AppColors.textPrimary,
-            fontFamily: 'Poppins',
           ),
         ),
       ),
@@ -92,7 +91,6 @@ class NotificationsScreen extends StatelessWidget {
               fontSize: 15,
               fontWeight: FontWeight.w600,
               color: AppColors.textPrimary,
-              fontFamily: 'Poppins',
             ),
           ),
         ],
@@ -168,7 +166,6 @@ class _NotifCard extends StatelessWidget {
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: AppColors.textPrimary,
-                          fontFamily: 'Poppins',
                         ),
                       ),
                     ),
@@ -191,7 +188,6 @@ class _NotifCard extends StatelessWidget {
                     fontSize: 12.5,
                     height: 1.4,
                     color: AppColors.textSecondary,
-                    fontFamily: 'Poppins',
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -200,7 +196,6 @@ class _NotifCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 11,
                     color: AppColors.textHint,
-                    fontFamily: 'Poppins',
                   ),
                 ),
               ],

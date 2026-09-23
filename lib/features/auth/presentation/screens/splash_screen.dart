@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/brand/lif_brand.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/constants/app_routes.dart';
 import '../providers/auth_provider.dart';
 
@@ -43,7 +45,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       if (auth.status == AuthStatus.authenticated) {
         context.go(AppRoutes.main);
       } else {
-        context.go(AppRoutes.register);
+        context.go(AppRoutes.login);
       }
     });
   }
@@ -56,180 +58,58 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    // Splash LiF: navy footer + logo putih + tagline, disamakan dengan splash native.
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              AppColors.gradientStart,
-              AppColors.gradientMid,
-              AppColors.gradientEnd,
-            ],
-          ),
-        ),
-        child: Stack(
+      backgroundColor: AppColors.navy,
+      body: SafeArea(
+        child: Column(
           children: [
-            // Soft gradient "orbs" di sudut — komposisi asimetris
-            Positioned(
-              top: -90,
-              right: -70,
-              child: Container(
-                width: 240,
-                height: 240,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      AppColors.accentLight.withValues(alpha: 0.45),
-                      AppColors.accentLight.withValues(alpha: 0.0),
-                    ],
+            const Spacer(flex: 3),
+            AnimatedBuilder(
+              animation: _controller,
+              builder: (context, child) => FadeTransition(
+                opacity: _fadeAnimation,
+                child: ScaleTransition(scale: _scaleAnimation, child: child),
+              ),
+              child: Column(
+                children: [
+                  Image.asset(
+                    'assets/images/logo_white.png',
+                    width: 200,
+                    fit: BoxFit.contain,
                   ),
-                ),
+                  const SizedBox(height: 28),
+                  Container(width: 40, height: 3, color: AppColors.accent),
+                  const SizedBox(height: 16),
+                  Text(
+                    LifBrand.tagline,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white.withValues(alpha: 0.92),
+                      letterSpacing: AppTheme.tracking(18),
+                    ),
+                  ),
+                ],
               ),
             ),
-            Positioned(
-              bottom: -110,
-              left: -80,
-              child: Container(
-                width: 280,
-                height: 280,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      AppColors.primaryLight.withValues(alpha: 0.40),
-                      AppColors.primaryLight.withValues(alpha: 0.0),
-                    ],
-                  ),
-                ),
+            const Spacer(flex: 4),
+            const SizedBox(
+              width: 22,
+              height: 22,
+              child: CircularProgressIndicator(
+                strokeWidth: 2.5,
+                valueColor: AlwaysStoppedAnimation<Color>(Colors.white70),
               ),
             ),
-            // Konten utama — rata kiri, lega
-            SafeArea(
-              child: LayoutBuilder(
-                builder: (context, constraints) => SingleChildScrollView(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                    child: IntrinsicHeight(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 32),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                    const Spacer(flex: 3),
-                    AnimatedBuilder(
-                      animation: _controller,
-                      builder: (context, child) {
-                        return FadeTransition(
-                          opacity: _fadeAnimation,
-                          child: ScaleTransition(
-                            scale: _scaleAnimation,
-                            alignment: Alignment.centerLeft,
-                            child: child,
-                          ),
-                        );
-                      },
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Logo container
-                          Container(
-                            width: 96,
-                            height: 96,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(28),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: AppColors.gradientEnd.withValues(alpha: 0.35),
-                                  blurRadius: 32,
-                                  offset: const Offset(0, 14),
-                                  spreadRadius: -6,
-                                ),
-                              ],
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(18),
-                              child: Image.asset(
-                                'assets/images/logo.png',
-                                fit: BoxFit.contain,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 32),
-                          const Text(
-                            'Danapathi',
-                            style: TextStyle(
-                              fontSize: 44,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                              fontFamily: 'Poppins',
-                              letterSpacing: -0.5,
-                              height: 1.0,
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-                          // Subjudul sebagai pill chip
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Flexible(
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                    vertical: 9,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.glassWhite,
-                                    borderRadius: BorderRadius.circular(999),
-                                    border:
-                                        Border.all(color: AppColors.glassBorder),
-                                  ),
-                                  child: const Text(
-                                    'Investasi Cerdas, Masa Depan Cerah',
-                                    style: TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.white,
-                                      fontFamily: 'Poppins',
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Spacer(flex: 4),
-                    // Indikator loading rata kiri
-                    const Padding(
-                      padding: EdgeInsets.only(bottom: 24),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          SizedBox(
-                            width: 22,
-                            height: 22,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2.5,
-                              valueColor:
-                                  AlwaysStoppedAnimation<Color>(Colors.white70),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                        ],
-                      ),
-                      ),
-                    ),
-                  ),
-                ),
+            const SizedBox(height: 20),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(32, 0, 32, 24),
+              child: Text(
+                LifBrand.ojkStatement,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 11, color: Colors.white.withValues(alpha: 0.55)),
               ),
             ),
           ],

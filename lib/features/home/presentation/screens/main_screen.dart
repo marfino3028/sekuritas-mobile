@@ -3,10 +3,22 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_routes.dart';
 import '../../../../shared/widgets/bottom_nav_bar.dart';
+import '../../../info/presentation/widgets/fraud_alert_dialog.dart';
 
-class MainScreen extends StatelessWidget {
+class MainScreen extends StatefulWidget {
   final Widget child;
   const MainScreen({super.key, required this.child});
+
+  @override
+  State<MainScreen> createState() => _MainScreenState();
+}
+
+class _MainScreenState extends State<MainScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => showFraudAlertOnce(context));
+  }
 
   int _locationToIndex(String location) {
     if (location.startsWith(AppRoutes.portfolio)) return 1;
@@ -43,7 +55,7 @@ class MainScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.surface,
-      body: child,
+      body: widget.child,
       bottomNavigationBar: BottomNavBar(
         currentIndex: currentIndex,
         onTap: (index) => _onTabTapped(context, index),

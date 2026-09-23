@@ -203,7 +203,6 @@ class _KycSuccessScreenState extends ConsumerState<KycSuccessScreen>
                                         fontSize: 12,
                                         fontWeight: FontWeight.w700,
                                         color: AppColors.badgeSuccessText,
-                                        fontFamily: 'Poppins',
                                       ),
                                     ),
                                   ],
@@ -219,9 +218,8 @@ class _KycSuccessScreenState extends ConsumerState<KycSuccessScreen>
                                   fontSize: 30,
                                   fontWeight: FontWeight.w800,
                                   color: AppColors.textPrimary,
-                                  fontFamily: 'Poppins',
                                   height: 1.2,
-                                  letterSpacing: -0.5,
+                                  letterSpacing: 0.6,
                                 ),
                               ),
 
@@ -233,7 +231,6 @@ class _KycSuccessScreenState extends ConsumerState<KycSuccessScreen>
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: AppColors.textSecondary,
-                                  fontFamily: 'Poppins',
                                   height: 1.6,
                                 ),
                               ),
@@ -303,7 +300,6 @@ class _KycSuccessScreenState extends ConsumerState<KycSuccessScreen>
                                 fontSize: 15,
                                 color: AppColors.primary,
                                 fontWeight: FontWeight.w600,
-                                fontFamily: 'Poppins',
                               ),
                             ),
                           ),
@@ -405,7 +401,6 @@ class _TimelineItem extends StatelessWidget {
                     color: isDone || isActive
                         ? AppColors.textPrimary
                         : AppColors.textHint,
-                    fontFamily: 'Poppins',
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -416,7 +411,6 @@ class _TimelineItem extends StatelessWidget {
                     color: isDone || isActive
                         ? AppColors.textSecondary
                         : AppColors.textHint,
-                    fontFamily: 'Poppins',
                   ),
                 ),
                 if (!isLast) const SizedBox(height: 16),

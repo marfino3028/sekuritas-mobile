@@ -23,6 +23,12 @@ import '../../features/kyc/presentation/screens/ktp_guide_screen.dart';
 // hanya dilepas dari routing di bawah ini sampai dikonfirmasi aman dihapus.
 import '../../features/kyc/presentation/screens/kyc_success_screen.dart';
 import '../../features/notifications/presentation/screens/notifications_screen.dart';
+import '../../features/products/presentation/screens/product_detail_screen.dart';
+import '../../features/products/presentation/screens/subscribe_screen.dart';
+import '../../features/info/presentation/screens/article_detail_screen.dart';
+import '../../features/info/presentation/screens/event_detail_screen.dart';
+import '../../features/info/presentation/screens/about_screen.dart';
+import '../../features/info/presentation/screens/contact_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   // Jangan recreate GoRouter saat auth berubah (penyebab layar hitam saat logout).
@@ -46,7 +52,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (authState.status == AuthStatus.unknown) return null;
 
       if (authState.status == AuthStatus.unauthenticated) {
-        if (!isOnAuth && !isOnSplash) return AppRoutes.register;
+        if (!isOnAuth && !isOnSplash) return AppRoutes.login;
         return null;
       }
 
@@ -137,6 +143,32 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.notifications,
         builder: (context, state) => const NotificationsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.productDetail,
+        builder: (context, state) =>
+            ProductDetailScreen(fundId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0),
+      ),
+      GoRoute(
+        path: AppRoutes.subscribe,
+        builder: (context, state) =>
+            SubscribeScreen(fundId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0),
+      ),
+      GoRoute(
+        path: AppRoutes.articleDetail,
+        builder: (context, state) => ArticleDetailScreen(slug: state.pathParameters['slug'] ?? ''),
+      ),
+      GoRoute(
+        path: AppRoutes.eventDetail,
+        builder: (context, state) => EventDetailScreen(code: state.pathParameters['code'] ?? ''),
+      ),
+      GoRoute(
+        path: AppRoutes.about,
+        builder: (context, state) => const AboutScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.contact,
+        builder: (context, state) => const ContactScreen(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

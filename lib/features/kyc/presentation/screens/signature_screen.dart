@@ -70,7 +70,6 @@ class _SignatureScreenState extends State<SignatureScreen> {
             fontSize: 16,
             fontWeight: FontWeight.w600,
             color: AppColors.textPrimary,
-            fontFamily: 'Poppins',
           ),
         ),
       ),
@@ -145,7 +144,6 @@ class _SignatureScreenState extends State<SignatureScreen> {
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.white,
-                                  fontFamily: 'Poppins',
                                 ),
                               ),
                             ],
@@ -159,8 +157,7 @@ class _SignatureScreenState extends State<SignatureScreen> {
                             fontWeight: FontWeight.w800,
                             color: AppColors.white,
                             height: 1.15,
-                            letterSpacing: -0.5,
-                            fontFamily: 'Poppins',
+                            letterSpacing: 0.6,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -170,7 +167,6 @@ class _SignatureScreenState extends State<SignatureScreen> {
                             fontSize: 13,
                             color: AppColors.white.withValues(alpha: 0.85),
                             height: 1.4,
-                            fontFamily: 'Poppins',
                           ),
                         ),
                       ],
@@ -220,7 +216,6 @@ class _SignatureScreenState extends State<SignatureScreen> {
                     style: TextStyle(
                       fontSize: 12,
                       color: _hasSignature ? AppColors.primary : AppColors.textHint,
-                      fontFamily: 'Poppins',
                     ),
                   ),
                   TextButton.icon(
@@ -251,7 +246,6 @@ class _SignatureScreenState extends State<SignatureScreen> {
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: AppColors.textPrimary,
-                        fontFamily: 'Poppins',
                       ),
                     ),
                     SizedBox(height: 10),
@@ -290,7 +284,6 @@ class _SignatureScreenState extends State<SignatureScreen> {
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppColors.textPrimary,
-                        fontFamily: 'Poppins',
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -299,7 +292,6 @@ class _SignatureScreenState extends State<SignatureScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         color: AppColors.textSecondary,
-                        fontFamily: 'Poppins',
                         height: 1.6,
                       ),
                     ),
@@ -325,7 +317,6 @@ class _SignatureScreenState extends State<SignatureScreen> {
                                 style: TextStyle(
                                   fontSize: 13,
                                   color: AppColors.textSecondary,
-                                  fontFamily: 'Poppins',
                                 ),
                                 children: [
                                   TextSpan(text: 'Saya telah membaca dan menyetujui '),
@@ -392,7 +383,6 @@ class _GuideRow extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 12,
                 color: AppColors.textSecondary,
-                fontFamily: 'Poppins',
               ),
             ),
           ),

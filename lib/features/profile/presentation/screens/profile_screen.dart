@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/brand/lif_brand.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_routes.dart';
+import '../../../../core/network/api_client.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
+import '../../../info/presentation/widgets/fraud_alert_dialog.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -74,8 +77,7 @@ class ProfileScreen extends ConsumerWidget {
                                 fontSize: 26,
                                 fontWeight: FontWeight.w800,
                                 color: Colors.white,
-                                fontFamily: 'Poppins',
-                                letterSpacing: -0.5,
+                                letterSpacing: 0.6,
                               ),
                             ),
                             const SizedBox(height: 18),
@@ -106,15 +108,14 @@ class ProfileScreen extends ConsumerWidget {
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      const Text(
-                                        'Investor',
+                                      Text(
+                                        auth.name ?? 'Investor',
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           fontSize: 17,
                                           fontWeight: FontWeight.w700,
                                           color: Colors.white,
-                                          fontFamily: 'Poppins',
                                         ),
                                       ),
                                       const SizedBox(height: 4),
@@ -135,7 +136,6 @@ class ProfileScreen extends ConsumerWidget {
                                           style: const TextStyle(
                                             fontSize: 12.5,
                                             color: Colors.white,
-                                            fontFamily: 'Poppins',
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),
@@ -160,64 +160,92 @@ class ProfileScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
-                  // Verification banner
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: AppColors.badgeWarning,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.warning),
-                    ),
-                    child: const Row(
-                      children: [
-                        Icon(Icons.access_time_rounded, color: AppColors.badgeWarningText, size: 20),
-                        SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            'Akun sedang dalam proses verifikasi',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.badgeWarningText,
-                              fontFamily: 'Poppins',
+                  // Status rekening
+                  GestureDetector(
+                    onTap: auth.kycCompleted ? null : () => context.push(AppRoutes.riskProfile),
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: auth.kycCompleted ? AppColors.badgeSuccess : AppColors.badgeWarning,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: auth.kycCompleted ? AppColors.success : AppColors.warning,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            auth.kycCompleted ? Icons.verified_rounded : Icons.access_time_rounded,
+                            color: auth.kycCompleted
+                                ? AppColors.badgeSuccessText
+                                : AppColors.badgeWarningText,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              auth.kycCompleted
+                                  ? 'Rekening reksa dana LiF Anda aktif'
+                                  : 'Rekening belum aktif — selesaikan pembukaan rekening online',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                                color: auth.kycCompleted
+                                    ? AppColors.badgeSuccessText
+                                    : AppColors.badgeWarningText,
+                              ),
                             ),
                           ),
-                        ),
-                        Icon(Icons.chevron_right, color: AppColors.badgeWarningText, size: 20),
-                      ],
+                          if (!auth.kycCompleted)
+                            const Icon(Icons.chevron_right, color: AppColors.badgeWarningText, size: 20),
+                        ],
+                      ),
                     ),
                   ),
 
                   const SizedBox(height: 20),
 
-                  // KYC Progress
+                  // Pembukaan rekening (eKYC)
                   _SectionCard(
-                    title: 'Lengkapi Data',
+                    title: 'Pembukaan Rekening',
                     children: [
                       _KycItem(
                         icon: Icons.assignment_ind_outlined,
                         label: 'Profil Risiko',
-                        status: 'Belum',
+                        status: auth.kycCompleted ? 'Selesai' : 'Belum',
                         onTap: () => context.push(AppRoutes.riskProfile),
                       ),
                       _KycItem(
                         icon: Icons.credit_card_outlined,
-                        label: 'Data KTP',
-                        status: 'Belum',
+                        label: 'eKYC (e-KTP, Wajah, Tanda Tangan)',
+                        status: auth.kycCompleted ? 'Selesai' : 'Belum',
                         onTap: () => context.push(AppRoutes.ktpGuide),
+                        isLast: true,
                       ),
-                      _KycItem(
-                        icon: Icons.person_pin_outlined,
-                        label: 'Data Pribadi',
-                        status: 'Belum',
-                        onTap: () => context.push(AppRoutes.personalData),
+                    ],
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  // Tentang LiF
+                  _SectionCard(
+                    title: 'Tentang LiF',
+                    children: [
+                      _SettingsItem(
+                        icon: Icons.apartment_outlined,
+                        label: 'Tentang Kami',
+                        onTap: () => context.push(AppRoutes.about),
                       ),
-                      _KycItem(
-                        icon: Icons.account_balance_outlined,
-                        label: 'Data Bank',
-                        status: 'Belum',
-                        onTap: () => context.push(AppRoutes.bankData),
+                      _SettingsItem(
+                        icon: Icons.headset_mic_outlined,
+                        label: 'Hubungi Kami',
+                        onTap: () => context.push(AppRoutes.contact),
+                      ),
+                      _SettingsItem(
+                        icon: Icons.gpp_maybe_outlined,
+                        label: 'Waspada Penipuan',
+                        onTap: () => showFraudAlertOnce(context, force: true),
                         isLast: true,
                       ),
                     ],
@@ -242,11 +270,6 @@ class ProfileScreen extends ConsumerWidget {
                       _SettingsItem(
                         icon: Icons.lock_outline,
                         label: 'Ubah PIN',
-                        onTap: () {},
-                      ),
-                      _SettingsItem(
-                        icon: Icons.headset_mic_outlined,
-                        label: 'Hubungi Kami',
                         onTap: () {},
                       ),
                       _SettingsItem(
@@ -276,32 +299,33 @@ class ProfileScreen extends ConsumerWidget {
                           builder: (dialogContext) => AlertDialog(
                             title: const Text(
                               'Keluar',
-                              style: TextStyle(fontFamily: 'Poppins', fontWeight: FontWeight.w600),
+                              style: TextStyle(fontWeight: FontWeight.w600),
                             ),
                             content: const Text(
                               'Apakah Anda yakin ingin keluar dari akun ini?',
-                              style: TextStyle(fontFamily: 'Poppins'),
+                              style: TextStyle(),
                             ),
                             actions: [
                               TextButton(
                                 onPressed: () => Navigator.pop(dialogContext, false),
-                                child: const Text('Batal', style: TextStyle(fontFamily: 'Poppins')),
+                                child: const Text('Batal', style: TextStyle()),
                               ),
                               ElevatedButton(
                                 onPressed: () => Navigator.pop(dialogContext, true),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: AppColors.error,
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                 ),
-                                child: const Text('Keluar', style: TextStyle(fontFamily: 'Poppins')),
+                                child: const Text('Keluar', style: TextStyle()),
                               ),
                             ],
                           ),
                         );
 
                         if (confirmed == true) {
+                          await ref.read(apiClientProvider).clearTokens();
                           await ref.read(authProvider.notifier).logout();
-                          if (context.mounted) context.go(AppRoutes.register);
+                          if (context.mounted) context.go(AppRoutes.login);
                         }
                       },
                       icon: const Icon(Icons.logout_rounded, size: 18),
@@ -310,14 +334,13 @@ class ProfileScreen extends ConsumerWidget {
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
-                          fontFamily: 'Poppins',
                         ),
                       ),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.error,
                         side: const BorderSide(color: AppColors.error),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),
@@ -327,11 +350,11 @@ class ProfileScreen extends ConsumerWidget {
 
                   // Version
                   const Text(
-                    'V.2.1.12 (222) © PT Danapathi Asset Management',
+                    '${LifBrand.appName} V.2.1.12 (222)\n© ${LifBrand.legalName}',
+                    textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 11,
                       color: AppColors.textHint,
-                      fontFamily: 'Poppins',
                     ),
                   ),
 
@@ -354,19 +377,15 @@ class _SectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.divider),
-        boxShadow: const [
-          BoxShadow(
-            color: AppColors.cardShadow,
-            blurRadius: 24,
-            offset: Offset(0, 12),
-            spreadRadius: -6,
-          ),
-        ],
+    // Material (bukan Container berwarna) agar ink ListTile di dalamnya terlihat.
+    return Material(
+      color: Colors.white,
+      elevation: 1,
+      shadowColor: AppColors.cardShadow,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+        side: const BorderSide(color: AppColors.divider),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -394,7 +413,6 @@ class _SectionCard extends StatelessWidget {
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
-                    fontFamily: 'Poppins',
                     letterSpacing: 0.3,
                   ),
                 ),
@@ -436,7 +454,6 @@ class _SettingsItem extends StatelessWidget {
               fontSize: 14,
               fontWeight: FontWeight.w500,
               color: AppColors.textPrimary,
-              fontFamily: 'Poppins',
             ),
           ),
           trailing: const Icon(Icons.chevron_right, color: AppColors.textHint, size: 20),
@@ -495,7 +512,6 @@ class _KycItem extends StatelessWidget {
               fontSize: 14,
               fontWeight: FontWeight.w500,
               color: AppColors.textPrimary,
-              fontFamily: 'Poppins',
             ),
           ),
           trailing: Row(
@@ -513,7 +529,6 @@ class _KycItem extends StatelessWidget {
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                     color: isDone ? AppColors.badgeSuccessText : AppColors.badgeWarningText,
-                    fontFamily: 'Poppins',
                   ),
                 ),
               ),

@@ -1,39 +1,82 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../constants/app_colors.dart';
 
 class AppTheme {
   AppTheme._();
 
+  /// Jost = pengganti Futura Bk BT (font situs LiF, lisensi komersial).
+  static String get fontFamily => GoogleFonts.jost().fontFamily!;
+
+  /// Judul LiF memakai letterSpacing positif ≈ 0.025 × fontSize.
+  static double tracking(double fontSize) => fontSize * 0.025;
+
+  static TextStyle _t(double size, FontWeight weight, [Color? color]) => TextStyle(
+        fontSize: size,
+        fontWeight: weight,
+        color: color,
+      );
+
+  static TextStyle _heading(double size, FontWeight weight) => TextStyle(
+        fontSize: size,
+        fontWeight: weight,
+        color: AppColors.textPrimary,
+        letterSpacing: tracking(size),
+      );
+
   static ThemeData get light {
+    final textTheme = GoogleFonts.jostTextTheme(
+      TextTheme(
+        displayLarge: _heading(32, FontWeight.w700),
+        displayMedium: _heading(28, FontWeight.w700),
+        displaySmall: _heading(24, FontWeight.w600),
+        headlineLarge: _heading(22, FontWeight.w600),
+        headlineMedium: _heading(20, FontWeight.w600),
+        headlineSmall: _heading(18, FontWeight.w600),
+        titleLarge: _t(16, FontWeight.w600, AppColors.textPrimary),
+        titleMedium: _t(14, FontWeight.w500, AppColors.textPrimary),
+        titleSmall: _t(13, FontWeight.w500, AppColors.textSecondary),
+        bodyLarge: _t(16, FontWeight.w400, AppColors.textPrimary),
+        bodyMedium: _t(14, FontWeight.w400, AppColors.textPrimary),
+        bodySmall: _t(12, FontWeight.w400, AppColors.textSecondary),
+        labelLarge: _t(14, FontWeight.w600),
+        labelMedium: _t(12, FontWeight.w500),
+        labelSmall: _t(11, FontWeight.w400),
+      ),
+    );
+
     return ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primary,
         primary: AppColors.primary,
         onPrimary: Colors.white,
-        secondary: AppColors.secondary,
-        surface: AppColors.surface,
+        secondary: AppColors.accent,
+        onSecondary: Colors.white,
+        surface: AppColors.white,
         error: AppColors.error,
       ),
       scaffoldBackgroundColor: AppColors.background,
       primaryColor: AppColors.primary,
-      fontFamily: 'Poppins',
-      appBarTheme: const AppBarTheme(
+      fontFamily: fontFamily,
+      textTheme: textTheme,
+      primaryTextTheme: GoogleFonts.jostTextTheme(),
+      appBarTheme: AppBarTheme(
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: false,
-        systemOverlayStyle: SystemUiOverlayStyle(
+        systemOverlayStyle: const SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
           statusBarIconBrightness: Brightness.light,
           statusBarBrightness: Brightness.dark,
         ),
-        titleTextStyle: TextStyle(
+        titleTextStyle: GoogleFonts.jost(
           color: Colors.white,
           fontSize: 18,
           fontWeight: FontWeight.w600,
-          fontFamily: 'Poppins',
+          letterSpacing: tracking(18),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -44,14 +87,10 @@ class AppTheme {
           disabledForegroundColor: AppColors.textHint,
           minimumSize: const Size(double.infinity, 52),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
           ),
           elevation: 0,
-          textStyle: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            fontFamily: 'Poppins',
-          ),
+          textStyle: GoogleFonts.jost(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -60,59 +99,43 @@ class AppTheme {
           side: const BorderSide(color: AppColors.primary, width: 1.5),
           minimumSize: const Size(double.infinity, 52),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
           ),
-          textStyle: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            fontFamily: 'Poppins',
-          ),
+          textStyle: GoogleFonts.jost(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.primary,
-          textStyle: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
-            fontFamily: 'Poppins',
-          ),
+          textStyle: GoogleFonts.jost(fontSize: 14, fontWeight: FontWeight.w500),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surface,
+        fillColor: AppColors.white,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(color: AppColors.divider),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(color: AppColors.divider),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(color: AppColors.error),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(color: AppColors.error, width: 1.5),
         ),
-        hintStyle: const TextStyle(
-          color: AppColors.textHint,
-          fontSize: 14,
-          fontFamily: 'Poppins',
-        ),
-        labelStyle: const TextStyle(
-          color: AppColors.textSecondary,
-          fontSize: 14,
-          fontFamily: 'Poppins',
-        ),
+        hintStyle: const TextStyle(color: AppColors.textHint, fontSize: 14),
+        labelStyle: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
       ),
       cardTheme: CardThemeData(
         color: AppColors.white,
@@ -120,9 +143,21 @@ class AppTheme {
         shadowColor: AppColors.cardShadow,
         surfaceTintColor: AppColors.white,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(8),
         ),
         margin: EdgeInsets.zero,
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
       dividerTheme: const DividerThemeData(
         color: AppColors.divider,
@@ -145,136 +180,30 @@ class AppTheme {
         }),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: AppColors.surface,
-        selectedColor: AppColors.primary.withValues(alpha: 0.12),
-        labelStyle: const TextStyle(
-          fontSize: 13,
-          fontFamily: 'Poppins',
-        ),
+        backgroundColor: AppColors.surfaceVariant,
+        selectedColor: AppColors.primarySoft,
+        labelStyle: GoogleFonts.jost(fontSize: 13),
         side: const BorderSide(color: AppColors.divider),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: Colors.white,
         selectedItemColor: AppColors.primary,
         unselectedItemColor: AppColors.navUnselected,
-        selectedLabelStyle: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-          fontFamily: 'Poppins',
-        ),
-        unselectedLabelStyle: TextStyle(
-          fontSize: 11,
-          fontFamily: 'Poppins',
-        ),
+        selectedLabelStyle: GoogleFonts.jost(fontSize: 11, fontWeight: FontWeight.w600),
+        unselectedLabelStyle: GoogleFonts.jost(fontSize: 11),
         type: BottomNavigationBarType.fixed,
         elevation: 8,
         showUnselectedLabels: true,
       ),
-      tabBarTheme: const TabBarThemeData(
+      tabBarTheme: TabBarThemeData(
         labelColor: AppColors.primary,
         unselectedLabelColor: AppColors.textSecondary,
         indicatorColor: AppColors.primary,
-        labelStyle: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          fontFamily: 'Poppins',
-        ),
-        unselectedLabelStyle: TextStyle(
-          fontSize: 14,
-          fontFamily: 'Poppins',
-        ),
+        labelStyle: GoogleFonts.jost(fontSize: 14, fontWeight: FontWeight.w600),
+        unselectedLabelStyle: GoogleFonts.jost(fontSize: 14),
         indicatorSize: TabBarIndicatorSize.tab,
-      ),
-      textTheme: const TextTheme(
-        displayLarge: TextStyle(
-          fontSize: 32,
-          fontWeight: FontWeight.w700,
-          color: AppColors.textPrimary,
-          fontFamily: 'Poppins',
-        ),
-        displayMedium: TextStyle(
-          fontSize: 28,
-          fontWeight: FontWeight.w700,
-          color: AppColors.textPrimary,
-          fontFamily: 'Poppins',
-        ),
-        displaySmall: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimary,
-          fontFamily: 'Poppins',
-        ),
-        headlineLarge: TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimary,
-          fontFamily: 'Poppins',
-        ),
-        headlineMedium: TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimary,
-          fontFamily: 'Poppins',
-        ),
-        headlineSmall: TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimary,
-          fontFamily: 'Poppins',
-        ),
-        titleLarge: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimary,
-          fontFamily: 'Poppins',
-        ),
-        titleMedium: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-          color: AppColors.textPrimary,
-          fontFamily: 'Poppins',
-        ),
-        titleSmall: TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.w500,
-          color: AppColors.textSecondary,
-          fontFamily: 'Poppins',
-        ),
-        bodyLarge: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textPrimary,
-          fontFamily: 'Poppins',
-        ),
-        bodyMedium: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textPrimary,
-          fontFamily: 'Poppins',
-        ),
-        bodySmall: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textSecondary,
-          fontFamily: 'Poppins',
-        ),
-        labelLarge: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          fontFamily: 'Poppins',
-        ),
-        labelMedium: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
-          fontFamily: 'Poppins',
-        ),
-        labelSmall: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w400,
-          fontFamily: 'Poppins',
-        ),
       ),
     );
   }

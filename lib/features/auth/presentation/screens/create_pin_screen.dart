@@ -126,8 +126,7 @@ class _CreatePinScreenState extends State<CreatePinScreen> {
                             fontSize: 28,
                             fontWeight: FontWeight.w800,
                             color: AppColors.white,
-                            fontFamily: 'Poppins',
-                            letterSpacing: -0.5,
+                            letterSpacing: 0.6,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -136,7 +135,6 @@ class _CreatePinScreenState extends State<CreatePinScreen> {
                           style: TextStyle(
                             fontSize: 14,
                             color: AppColors.white.withValues(alpha: 0.85),
-                            fontFamily: 'Poppins',
                             height: 1.4,
                           ),
                         ),

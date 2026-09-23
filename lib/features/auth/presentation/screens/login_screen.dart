@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/brand/lif_brand.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_routes.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../shared/widgets/primary_button.dart';
+import '../../../info/presentation/widgets/fraud_alert_dialog.dart';
 import '../providers/auth_provider.dart';
 
-/// Login email + password (flow setelah registrasi email & aktivasi via link).
+/// Login email + password — cara masuk utama member LiF.
 /// POST /auth/login-email → { data: { token, user } }.
-/// Akun yang belum diaktivasi ditolak server (403, need_activation).
+/// Akun yang belum diaktivasi/suspend ditolak server (403). Akun staf
+/// (role != "user") ditolak di sini: staf masuk lewat CMS.
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
@@ -24,6 +27,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _isLoading = false;
   bool _needActivation = false;
   String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) showFraudAlertOnce(context);
+    });
+  }
 
   bool get _canProceed =>
       _emailController.text.trim().contains('@') && _passwordController.text.isNotEmpty;
@@ -57,6 +68,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       final token = data['token'] as String;
       final user = (data['user'] as Map?)?.cast<String, dynamic>() ?? const {};
 
+      if (!isMemberRole(user['role'])) {
+        setState(() => _errorMessage = LifBrand.staffRejected);
+        return;
+      }
+
       // Simpan token ke secure storage (dipakai ApiClient interceptor untuk Authorization header)
       await api.saveToken(token);
 
@@ -65,7 +81,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       // state sudah lengkap saat router redirect ke main.
       final notifier = ref.read(authProvider.notifier);
       await notifier.setEmailVerified();
-      if (user['kyc_status'] == 'approved') await notifier.setKycCompleted();
+      final kycApproved = user['kyc_status'] == 'approved';
+      if (kycApproved) await notifier.setKycCompleted();
 
       // Update state auth provider + simpan ke SharedPreferences
       // (dibaca ulang saat app restart lewat AuthNotifier._init())
@@ -73,10 +90,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         token,
         email: user['email'] as String? ?? email,
         phone: user['phone'] as String?,
+        name: user['name'] as String?,
       );
 
       if (!mounted) return;
       context.go(AppRoutes.main);
+      // Member baru (belum KYC) langsung diarahkan ke alur pembukaan rekening.
+      if (!kycApproved) context.push(AppRoutes.riskProfile);
     } on ApiException catch (e) {
       setState(() {
         _errorMessage = e.message;
@@ -162,18 +182,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // Logo (chip putih di atas header gradient)
-                          Container(
-                            width: 52,
-                            height: 52,
-                            padding: const EdgeInsets.all(9),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Image.asset(
-                              'assets/images/logo.png',
-                              fit: BoxFit.contain,
-                            ),
+                          Image.asset(
+                            'assets/images/logo_white.png',
+                            height: 56,
+                            fit: BoxFit.contain,
                           ),
 
                           const SizedBox(height: 28),
@@ -184,17 +196,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               fontSize: 32,
                               fontWeight: FontWeight.w800,
                               color: Colors.white,
-                              letterSpacing: -0.5,
-                              fontFamily: 'Poppins',
+                              letterSpacing: 0.6,
                             ),
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            'Selamat datang kembali! Masuk untuk melanjutkan investasi Anda',
+                            'Selamat datang di ${LifBrand.appName}. Masuk dengan email & password akun member Anda.',
                             style: TextStyle(
                               fontSize: 14,
                               color: Colors.white.withValues(alpha: 0.85),
-                              fontFamily: 'Poppins',
                             ),
                           ),
 
@@ -278,7 +288,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             style: TextStyle(
                               fontSize: 13,
                               color: Colors.red.shade700,
-                              fontFamily: 'Poppins',
                             ),
                           ),
                           if (_needActivation) ...[
@@ -294,7 +303,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   fontSize: 13,
                                   color: AppColors.primary,
                                   fontWeight: FontWeight.w600,
-                                  fontFamily: 'Poppins',
                                 ),
                               ),
                             ),
@@ -327,7 +335,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             style: TextStyle(
                               fontSize: 14,
                               color: AppColors.textSecondary,
-                              fontFamily: 'Poppins',
                             ),
                           ),
                         ),
@@ -339,7 +346,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               fontSize: 14,
                               color: AppColors.primary,
                               fontWeight: FontWeight.w600,
-                              fontFamily: 'Poppins',
                             ),
                           ),
                         ),
@@ -359,7 +365,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   static const _inputStyle = TextStyle(
     fontSize: 15,
-    fontFamily: 'Poppins',
     color: AppColors.textPrimary,
   );
 
@@ -368,7 +373,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       hintText: hint,
       hintStyle: const TextStyle(
         color: AppColors.textHint,
-        fontFamily: 'Poppins',
       ),
       border: InputBorder.none,
       filled: false,
@@ -383,7 +387,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         fontSize: 14,
         fontWeight: FontWeight.w500,
         color: AppColors.textPrimary,
-        fontFamily: 'Poppins',
       ),
     );
   }
@@ -427,7 +430,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: Colors.white,
-                fontFamily: 'Poppins',
               ),
             ),
           ),

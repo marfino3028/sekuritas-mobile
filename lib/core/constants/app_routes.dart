@@ -19,6 +19,19 @@ class AppRoutes {
   static const transaction = '/main/transaction';
   static const profile = '/main/profile';
 
+  // Produk, konten & info LiF
+  static const productDetail = '/product/:id';
+  static const subscribe = '/product/:id/buy';
+  static const articleDetail = '/article/:slug';
+  static const eventDetail = '/event/:code';
+  static const about = '/about';
+  static const contact = '/contact';
+
+  static String product(int id) => '/product/$id';
+  static String buy(int id) => '/product/$id/buy';
+  static String article(String slug) => '/article/$slug';
+  static String event(String code) => '/event/$code';
+
   // Notifications
   static const notifications = '/notifications';
 
