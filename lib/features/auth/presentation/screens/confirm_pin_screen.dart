@@ -153,7 +153,7 @@ class _ConfirmPinScreenState extends ConsumerState<ConfirmPinScreen> {
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.5,
                       color: AppColors.textPrimary,
-                      fontFamily: 'Poppins',
+                      fontFamily: 'Inter',
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -163,7 +163,7 @@ class _ConfirmPinScreenState extends ConsumerState<ConfirmPinScreen> {
                       fontSize: 14,
                       height: 1.5,
                       color: AppColors.textSecondary,
-                      fontFamily: 'Poppins',
+                      fontFamily: 'Inter',
                     ),
                   ),
 
@@ -212,7 +212,7 @@ class _ConfirmPinScreenState extends ConsumerState<ConfirmPinScreen> {
                               style: const TextStyle(
                                 fontSize: 13,
                                 color: AppColors.error,
-                                fontFamily: 'Poppins',
+                                fontFamily: 'Inter',
                               ),
                             ),
                           ),

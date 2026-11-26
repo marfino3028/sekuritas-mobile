@@ -83,7 +83,7 @@ class _CreatePinScreenState extends State<CreatePinScreen> {
                     height: 120,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: AppColors.accentLight.withValues(alpha: 0.18),
+                      color: Colors.white.withValues(alpha: 0.06),
                     ),
                   ),
                 ),
@@ -126,7 +126,7 @@ class _CreatePinScreenState extends State<CreatePinScreen> {
                             fontSize: 28,
                             fontWeight: FontWeight.w800,
                             color: AppColors.white,
-                            fontFamily: 'Poppins',
+                            fontFamily: 'Inter',
                             letterSpacing: -0.5,
                           ),
                         ),
@@ -136,7 +136,7 @@ class _CreatePinScreenState extends State<CreatePinScreen> {
                           style: TextStyle(
                             fontSize: 14,
                             color: AppColors.white.withValues(alpha: 0.85),
-                            fontFamily: 'Poppins',
+                            fontFamily: 'Inter',
                             height: 1.4,
                           ),
                         ),

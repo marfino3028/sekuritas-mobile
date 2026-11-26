@@ -66,7 +66,7 @@ class _BankDataScreenState extends State<BankDataScreen> {
             fontSize: 16,
             fontWeight: FontWeight.w600,
             color: AppColors.textPrimary,
-            fontFamily: 'Poppins',
+            fontFamily: 'Inter',
           ),
         ),
       ),
@@ -124,7 +124,7 @@ class _BankDataScreenState extends State<BankDataScreen> {
                       height: 80,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: AppColors.accentLight.withValues(alpha: 0.18),
+                        color: Colors.white.withValues(alpha: 0.06),
                       ),
                     ),
                   ),
@@ -150,7 +150,7 @@ class _BankDataScreenState extends State<BankDataScreen> {
                           fontSize: 24,
                           fontWeight: FontWeight.w800,
                           color: AppColors.white,
-                          fontFamily: 'Poppins',
+                          fontFamily: 'Inter',
                           letterSpacing: -0.5,
                           height: 1.2,
                         ),
@@ -161,7 +161,7 @@ class _BankDataScreenState extends State<BankDataScreen> {
                         style: TextStyle(
                           fontSize: 13,
                           color: AppColors.white.withValues(alpha: 0.88),
-                          fontFamily: 'Poppins',
+                          fontFamily: 'Inter',
                           height: 1.5,
                         ),
                       ),
@@ -204,7 +204,7 @@ class _BankDataScreenState extends State<BankDataScreen> {
                             style: TextStyle(
                               fontSize: 12,
                               color: AppColors.primary,
-                              fontFamily: 'Poppins',
+                              fontFamily: 'Inter',
                               height: 1.5,
                             ),
                           ),
@@ -259,7 +259,7 @@ class _BankDataScreenState extends State<BankDataScreen> {
                                     style: TextStyle(
                                       color: AppColors.textHint,
                                       fontSize: 14,
-                                      fontFamily: 'Poppins',
+                                      fontFamily: 'Inter',
                                     ),
                                   ),
                                 ],
@@ -271,7 +271,7 @@ class _BankDataScreenState extends State<BankDataScreen> {
                               style: const TextStyle(
                                 fontSize: 14,
                                 color: AppColors.textPrimary,
-                                fontFamily: 'Poppins',
+                                fontFamily: 'Inter',
                               ),
                               items: _banks
                                   .map((bank) => DropdownMenuItem(
@@ -296,7 +296,7 @@ class _BankDataScreenState extends State<BankDataScreen> {
                             FilteringTextInputFormatter.digitsOnly,
                             LengthLimitingTextInputFormatter(20),
                           ],
-                          style: const TextStyle(fontFamily: 'Poppins', fontSize: 14),
+                          style: const TextStyle(fontFamily: 'Inter', fontSize: 14),
                           decoration: const InputDecoration(
                             hintText: 'Masukkan nomor rekening',
                             prefixIcon: Icon(Icons.credit_card_outlined, color: AppColors.textSecondary, size: 20),
@@ -312,7 +312,7 @@ class _BankDataScreenState extends State<BankDataScreen> {
                         TextFormField(
                           controller: _accountNameController,
                           textCapitalization: TextCapitalization.words,
-                          style: const TextStyle(fontFamily: 'Poppins', fontSize: 14),
+                          style: const TextStyle(fontFamily: 'Inter', fontSize: 14),
                           decoration: const InputDecoration(
                             hintText: 'Sesuai buku tabungan / kartu ATM',
                             prefixIcon: Icon(Icons.person_outline, color: AppColors.textSecondary, size: 20),
@@ -350,7 +350,7 @@ class _BankDataScreenState extends State<BankDataScreen> {
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: AppColors.textPrimary,
-                            fontFamily: 'Poppins',
+                            fontFamily: 'Inter',
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -359,7 +359,7 @@ class _BankDataScreenState extends State<BankDataScreen> {
                           style: TextStyle(
                             fontSize: 12,
                             color: AppColors.textSecondary,
-                            fontFamily: 'Poppins',
+                            fontFamily: 'Inter',
                             height: 1.6,
                           ),
                         ),
@@ -386,7 +386,7 @@ class _BankDataScreenState extends State<BankDataScreen> {
                                     fontSize: 13,
                                     fontWeight: FontWeight.w500,
                                     color: AppColors.textPrimary,
-                                    fontFamily: 'Poppins',
+                                    fontFamily: 'Inter',
                                   ),
                                 ),
                               ),
@@ -431,7 +431,7 @@ class _FormLabel extends StatelessWidget {
             fontSize: 14,
             fontWeight: FontWeight.w500,
             color: AppColors.textPrimary,
-            fontFamily: 'Poppins',
+            fontFamily: 'Inter',
           ),
         ),
         if (isRequired)

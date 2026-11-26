@@ -45,7 +45,7 @@ class ProfileScreen extends ConsumerWidget {
                         height: 150,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.accentLight.withValues(alpha: 0.28),
+                          color: Colors.white.withValues(alpha: 0.06),
                         ),
                       ),
                     ),
@@ -57,7 +57,7 @@ class ProfileScreen extends ConsumerWidget {
                         height: 110,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.primaryLight.withValues(alpha: 0.22),
+                          color: Colors.white.withValues(alpha: 0.04),
                         ),
                       ),
                     ),
@@ -74,7 +74,7 @@ class ProfileScreen extends ConsumerWidget {
                                 fontSize: 26,
                                 fontWeight: FontWeight.w800,
                                 color: Colors.white,
-                                fontFamily: 'Poppins',
+                                fontFamily: 'Inter',
                                 letterSpacing: -0.5,
                               ),
                             ),
@@ -114,7 +114,7 @@ class ProfileScreen extends ConsumerWidget {
                                           fontSize: 17,
                                           fontWeight: FontWeight.w700,
                                           color: Colors.white,
-                                          fontFamily: 'Poppins',
+                                          fontFamily: 'Inter',
                                         ),
                                       ),
                                       const SizedBox(height: 4),
@@ -135,7 +135,7 @@ class ProfileScreen extends ConsumerWidget {
                                           style: const TextStyle(
                                             fontSize: 12.5,
                                             color: Colors.white,
-                                            fontFamily: 'Poppins',
+                                            fontFamily: 'Inter',
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),
@@ -180,7 +180,7 @@ class ProfileScreen extends ConsumerWidget {
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
                               color: AppColors.badgeWarningText,
-                              fontFamily: 'Poppins',
+                              fontFamily: 'Inter',
                             ),
                           ),
                         ),
@@ -276,16 +276,16 @@ class ProfileScreen extends ConsumerWidget {
                           builder: (dialogContext) => AlertDialog(
                             title: const Text(
                               'Keluar',
-                              style: TextStyle(fontFamily: 'Poppins', fontWeight: FontWeight.w600),
+                              style: TextStyle(fontFamily: 'Inter', fontWeight: FontWeight.w600),
                             ),
                             content: const Text(
                               'Apakah Anda yakin ingin keluar dari akun ini?',
-                              style: TextStyle(fontFamily: 'Poppins'),
+                              style: TextStyle(fontFamily: 'Inter'),
                             ),
                             actions: [
                               TextButton(
                                 onPressed: () => Navigator.pop(dialogContext, false),
-                                child: const Text('Batal', style: TextStyle(fontFamily: 'Poppins')),
+                                child: const Text('Batal', style: TextStyle(fontFamily: 'Inter')),
                               ),
                               ElevatedButton(
                                 onPressed: () => Navigator.pop(dialogContext, true),
@@ -293,7 +293,7 @@ class ProfileScreen extends ConsumerWidget {
                                   backgroundColor: AppColors.error,
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                                 ),
-                                child: const Text('Keluar', style: TextStyle(fontFamily: 'Poppins')),
+                                child: const Text('Keluar', style: TextStyle(fontFamily: 'Inter')),
                               ),
                             ],
                           ),
@@ -310,7 +310,7 @@ class ProfileScreen extends ConsumerWidget {
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
-                          fontFamily: 'Poppins',
+                          fontFamily: 'Inter',
                         ),
                       ),
                       style: OutlinedButton.styleFrom(
@@ -327,11 +327,11 @@ class ProfileScreen extends ConsumerWidget {
 
                   // Version
                   const Text(
-                    'V.2.1.12 (222) © PT Danapathi Asset Management',
+                    'V.2.1.12 (222) © PT Lotus Andalan Sekuritas',
                     style: TextStyle(
                       fontSize: 11,
                       color: AppColors.textHint,
-                      fontFamily: 'Poppins',
+                      fontFamily: 'Inter',
                     ),
                   ),
 
@@ -394,7 +394,7 @@ class _SectionCard extends StatelessWidget {
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
-                    fontFamily: 'Poppins',
+                    fontFamily: 'Inter',
                     letterSpacing: 0.3,
                   ),
                 ),
@@ -436,7 +436,7 @@ class _SettingsItem extends StatelessWidget {
               fontSize: 14,
               fontWeight: FontWeight.w500,
               color: AppColors.textPrimary,
-              fontFamily: 'Poppins',
+              fontFamily: 'Inter',
             ),
           ),
           trailing: const Icon(Icons.chevron_right, color: AppColors.textHint, size: 20),
@@ -495,7 +495,7 @@ class _KycItem extends StatelessWidget {
               fontSize: 14,
               fontWeight: FontWeight.w500,
               color: AppColors.textPrimary,
-              fontFamily: 'Poppins',
+              fontFamily: 'Inter',
             ),
           ),
           trailing: Row(
@@ -513,7 +513,7 @@ class _KycItem extends StatelessWidget {
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                     color: isDone ? AppColors.badgeSuccessText : AppColors.badgeWarningText,
-                    fontFamily: 'Poppins',
+                    fontFamily: 'Inter',
                   ),
                 ),
               ),

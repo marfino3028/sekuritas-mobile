@@ -150,7 +150,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                         fontSize: 24,
                         fontWeight: FontWeight.w800,
                         color: AppColors.textPrimary,
-                        fontFamily: 'Poppins',
+                        fontFamily: 'Inter',
                         letterSpacing: -0.5,
                         height: 1.25,
                       ),
@@ -162,7 +162,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                       style: const TextStyle(
                         fontSize: 14,
                         color: AppColors.textSecondary,
-                        fontFamily: 'Poppins',
+                        fontFamily: 'Inter',
                         height: 1.6,
                       ),
                     ),
@@ -207,7 +207,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                               ),
                               child: Text(
                                 _errorMessage!,
-                                style: TextStyle(fontSize: 13, color: Colors.red.shade700, fontFamily: 'Poppins'),
+                                style: TextStyle(fontSize: 13, color: Colors.red.shade700, fontFamily: 'Inter'),
                               ),
                             ),
                           ],
@@ -231,7 +231,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                                     style: TextStyle(
                                       fontSize: 14,
                                       color: AppColors.textSecondary,
-                                      fontFamily: 'Poppins',
+                                      fontFamily: 'Inter',
                                     ),
                                   ),
                                   Text(
@@ -240,7 +240,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                                       fontSize: 14,
                                       fontWeight: FontWeight.w700,
                                       color: AppColors.primary,
-                                      fontFamily: 'Poppins',
+                                      fontFamily: 'Inter',
                                     ),
                                   ),
                                 ],
@@ -255,7 +255,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.primary,
-                                  fontFamily: 'Poppins',
+                                  fontFamily: 'Inter',
                                 ),
                               ),
                             ),

@@ -306,7 +306,7 @@ class NumPad extends StatelessWidget {
               fontSize: 24,
               fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
-              fontFamily: 'Poppins',
+              fontFamily: 'Inter',
             ),
           ),
         ),

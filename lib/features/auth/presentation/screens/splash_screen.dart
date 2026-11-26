@@ -162,12 +162,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                           ),
                           const SizedBox(height: 32),
                           const Text(
-                            'Danapathi',
+                            'Lotus',
                             style: TextStyle(
                               fontSize: 44,
                               fontWeight: FontWeight.w800,
                               color: Colors.white,
-                              fontFamily: 'Poppins',
+                              fontFamily: 'Inter',
                               letterSpacing: -0.5,
                               height: 1.0,
                             ),
@@ -195,7 +195,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                                       fontSize: 13,
                                       fontWeight: FontWeight.w500,
                                       color: Colors.white,
-                                      fontFamily: 'Poppins',
+                                      fontFamily: 'Inter',
                                     ),
                                   ),
                                 ),

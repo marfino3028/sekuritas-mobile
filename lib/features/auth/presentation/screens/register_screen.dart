@@ -100,7 +100,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       height: 160,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: AppColors.accentLight.withValues(alpha: 0.25),
+                        color: Colors.white.withValues(alpha: 0.06),
                       ),
                     ),
                   ),
@@ -112,7 +112,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       height: 130,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: AppColors.primaryLight.withValues(alpha: 0.20),
+                        color: Colors.white.withValues(alpha: 0.04),
                       ),
                     ),
                   ),
@@ -123,19 +123,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Logo Danapathi (chip putih karena header navy)
-                          Container(
-                            width: 52,
-                            height: 52,
-                            padding: const EdgeInsets.all(9),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Image.asset(
-                              'assets/images/logo.png',
-                              fit: BoxFit.contain,
-                            ),
+                          // Logo Lotus versi putih langsung di atas header navy
+                          Image.asset(
+                            'assets/images/logo-horizontal-white.png',
+                            height: 40,
+                            fit: BoxFit.contain,
+                            alignment: Alignment.centerLeft,
                           ),
 
                           const SizedBox(height: 28),
@@ -147,7 +140,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                               fontWeight: FontWeight.w800,
                               color: Colors.white,
                               letterSpacing: -0.5,
-                              fontFamily: 'Poppins',
+                              fontFamily: 'Inter',
                             ),
                           ),
                           const SizedBox(height: 10),
@@ -156,7 +149,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             style: TextStyle(
                               fontSize: 14,
                               color: Colors.white.withValues(alpha: 0.85),
-                              fontFamily: 'Poppins',
+                              fontFamily: 'Inter',
                             ),
                           ),
 
@@ -193,7 +186,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       color: AppColors.textPrimary,
-                      fontFamily: 'Poppins',
+                      fontFamily: 'Inter',
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -216,14 +209,14 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       keyboardType: TextInputType.emailAddress,
                       style: const TextStyle(
                         fontSize: 15,
-                        fontFamily: 'Poppins',
+                        fontFamily: 'Inter',
                         color: AppColors.textPrimary,
                       ),
                       decoration: const InputDecoration(
                         hintText: 'nama@email.com',
                         hintStyle: TextStyle(
                           color: AppColors.textHint,
-                          fontFamily: 'Poppins',
+                          fontFamily: 'Inter',
                         ),
                         border: InputBorder.none,
                         filled: false,
@@ -242,7 +235,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       color: AppColors.textPrimary,
-                      fontFamily: 'Poppins',
+                      fontFamily: 'Inter',
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -265,14 +258,14 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       obscureText: true,
                       style: const TextStyle(
                         fontSize: 15,
-                        fontFamily: 'Poppins',
+                        fontFamily: 'Inter',
                         color: AppColors.textPrimary,
                       ),
                       decoration: const InputDecoration(
                         hintText: 'Min. 8 karakter',
                         hintStyle: TextStyle(
                           color: AppColors.textHint,
-                          fontFamily: 'Poppins',
+                          fontFamily: 'Inter',
                         ),
                         border: InputBorder.none,
                         filled: false,
@@ -287,7 +280,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     style: TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,
-                      fontFamily: 'Poppins',
+                      fontFamily: 'Inter',
                     ),
                   ),
 
@@ -300,7 +293,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       color: AppColors.textPrimary,
-                      fontFamily: 'Poppins',
+                      fontFamily: 'Inter',
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -323,14 +316,14 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       obscureText: true,
                       style: const TextStyle(
                         fontSize: 15,
-                        fontFamily: 'Poppins',
+                        fontFamily: 'Inter',
                         color: AppColors.textPrimary,
                       ),
                       decoration: const InputDecoration(
                         hintText: 'Ulangi password',
                         hintStyle: TextStyle(
                           color: AppColors.textHint,
-                          fontFamily: 'Poppins',
+                          fontFamily: 'Inter',
                         ),
                         border: InputBorder.none,
                         filled: false,
@@ -364,7 +357,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           style: TextStyle(
                             fontSize: 13,
                             color: AppColors.textSecondary,
-                            fontFamily: 'Poppins',
+                            fontFamily: 'Inter',
                             height: 1.5,
                           ),
                           children: [
@@ -405,7 +398,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   ),
                   child: Text(
                     _errorMessage!,
-                    style: TextStyle(fontSize: 13, color: Colors.red.shade700, fontFamily: 'Poppins'),
+                    style: TextStyle(fontSize: 13, color: Colors.red.shade700, fontFamily: 'Inter'),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -433,7 +426,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         style: TextStyle(
                           fontSize: 14,
                           color: AppColors.textSecondary,
-                          fontFamily: 'Poppins',
+                          fontFamily: 'Inter',
                         ),
                       ),
                     ),
@@ -445,7 +438,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           fontSize: 14,
                           color: AppColors.primary,
                           fontWeight: FontWeight.w600,
-                          fontFamily: 'Poppins',
+                          fontFamily: 'Inter',
                         ),
                       ),
                     ),
@@ -482,7 +475,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               fontSize: 12,
               fontWeight: FontWeight.w600,
               color: Colors.white,
-              fontFamily: 'Poppins',
+              fontFamily: 'Inter',
             ),
           ),
         ],

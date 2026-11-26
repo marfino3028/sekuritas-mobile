@@ -110,7 +110,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
             fontSize: 16,
             fontWeight: FontWeight.w600,
             color: AppColors.textPrimary,
-            fontFamily: 'Poppins',
+            fontFamily: 'Inter',
           ),
         ),
       ),
@@ -174,7 +174,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                         height: 90,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.accentLight.withValues(alpha: 0.20),
+                          color: Colors.white.withValues(alpha: 0.06),
                         ),
                       ),
                     ),
@@ -201,7 +201,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                                   fontWeight: FontWeight.w600,
                                   letterSpacing: 0.3,
                                   color: AppColors.white.withValues(alpha: 0.95),
-                                  fontFamily: 'Poppins',
+                                  fontFamily: 'Inter',
                                 ),
                               ),
                             ],
@@ -216,7 +216,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                             height: 1.15,
                             letterSpacing: -0.4,
                             color: AppColors.white,
-                            fontFamily: 'Poppins',
+                            fontFamily: 'Inter',
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -226,7 +226,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                             fontSize: 13,
                             height: 1.45,
                             color: AppColors.white.withValues(alpha: 0.85),
-                            fontFamily: 'Poppins',
+                            fontFamily: 'Inter',
                           ),
                         ),
                       ],
@@ -266,7 +266,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                         FilteringTextInputFormatter.digitsOnly,
                         LengthLimitingTextInputFormatter(16),
                       ],
-                      style: const TextStyle(fontFamily: 'Poppins', fontSize: 14),
+                      style: const TextStyle(fontFamily: 'Inter', fontSize: 14),
                       decoration: const InputDecoration(
                         hintText: 'Masukkan 16 digit NIK',
                         prefixIcon: Icon(Icons.credit_card_outlined, color: AppColors.textSecondary, size: 20),
@@ -282,7 +282,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                     TextFormField(
                       controller: _motherMaidenController,
                       textCapitalization: TextCapitalization.words,
-                      style: const TextStyle(fontFamily: 'Poppins', fontSize: 14),
+                      style: const TextStyle(fontFamily: 'Inter', fontSize: 14),
                       decoration: const InputDecoration(
                         hintText: 'Nama gadis ibu kandung',
                         prefixIcon: Icon(Icons.person_outline, color: AppColors.textSecondary, size: 20),
@@ -298,7 +298,7 @@ class _PersonalDataScreenState extends State<PersonalDataScreen> {
                     TextFormField(
                       controller: _birthDateController,
                       readOnly: true,
-                      style: const TextStyle(fontFamily: 'Poppins', fontSize: 14),
+                      style: const TextStyle(fontFamily: 'Inter', fontSize: 14),
                       decoration: const InputDecoration(
                         hintText: 'DD/MM/YYYY',
                         prefixIcon: Icon(Icons.calendar_today_outlined, color: AppColors.textSecondary, size: 20),
@@ -408,7 +408,7 @@ class _FormLabel extends StatelessWidget {
               fontSize: 14,
               fontWeight: FontWeight.w500,
               color: AppColors.textPrimary,
-              fontFamily: 'Poppins',
+              fontFamily: 'Inter',
             ),
           ),
         ),
@@ -462,7 +462,7 @@ class _DropdownField extends StatelessWidget {
                   style: const TextStyle(
                     color: AppColors.textHint,
                     fontSize: 14,
-                    fontFamily: 'Poppins',
+                    fontFamily: 'Inter',
                   ),
                 ),
               ),
@@ -475,7 +475,7 @@ class _DropdownField extends StatelessWidget {
           style: const TextStyle(
             fontSize: 14,
             color: AppColors.textPrimary,
-            fontFamily: 'Poppins',
+            fontFamily: 'Inter',
           ),
           items: items
               .map((item) => DropdownMenuItem(

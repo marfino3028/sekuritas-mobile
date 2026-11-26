@@ -8,7 +8,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 // Default = produksi.
 const _baseUrl = String.fromEnvironment(
   'API_BASE',
-  defaultValue: 'https://api.hamztech.my.id/api',
+  defaultValue: 'https://lotusapi.hamztech.my.id/api',
 );
 const _storageKeyToken = 'access_token';
 const _storageKeyRefreshToken = 'refresh_token';

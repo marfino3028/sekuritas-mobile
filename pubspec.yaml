@@ -1,5 +1,5 @@
 name: sekuritas_demo
-description: Demo mutual fund investment platform mobile app
+description: Demo aplikasi Lotus Andalan Sekuritas (HamzTech)
 publish_to: 'none'
 version: 2.1.12+222
 
@@ -27,7 +27,6 @@ dependencies:
 
   # UI
   signature: ^5.5.0
-  pinput: ^3.0.0
   cached_network_image: ^3.3.1
   shimmer: ^3.0.0
   lottie: ^3.1.0
@@ -65,7 +64,7 @@ dev_dependencies:
   riverpod_lint: ^2.3.10
   flutter_launcher_icons: ^0.13.1
 
-# Ikon launcher aplikasi (ikon tetes Danapathi, 512x512). Generate dengan:
+# Ikon launcher aplikasi (wordmark Lotus di latar navy). Generate dengan:
 #   flutter pub get && dart run flutter_launcher_icons
 flutter_launcher_icons:
   android: true
@@ -73,9 +72,9 @@ flutter_launcher_icons:
   image_path: "assets/images/logo.png"
   min_sdk_android: 21
   remove_alpha_ios: true
-  background_color_ios: "#FFFFFF"
-  adaptive_icon_background: "#FFFFFF"
-  adaptive_icon_foreground: "assets/images/logo.png"
+  background_color_ios: "#252B61"
+  adaptive_icon_background: "#252B61"
+  adaptive_icon_foreground: "assets/images/icon-foreground.png"
 
 flutter:
   uses-material-design: true
@@ -83,3 +82,16 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/lottie/
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-400.ttf
+        - asset: assets/fonts/Inter-500.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-600.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-700.ttf
+          weight: 700
+        - asset: assets/fonts/Inter-800.ttf
+          weight: 800

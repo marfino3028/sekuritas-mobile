@@ -103,10 +103,10 @@ const _knowFromOptions = [
   ('lainnya', 'Lainnya'),
 ];
 const _questions = [
-  'Apakah Anda/Keluarga memiliki rekening reksa dana di Danapathi?',
-  'Hubungan dengan pemegang saham/Komisaris/Direksi/Karyawan Danapathi?',
-  'Pemegang saham pengendali perusahaan yang punya rekening reksa dana di Danapathi?',
-  'Punya kendali atas salah satu rekening reksa dana di Danapathi?',
+  'Apakah Anda/Keluarga memiliki rekening efek di Lotus?',
+  'Hubungan dengan pemegang saham/Komisaris/Direksi/Karyawan Lotus?',
+  'Pemegang saham pengendali perusahaan yang punya rekening efek di Lotus?',
+  'Punya kendali atas salah satu rekening efek di Lotus?',
   'Memiliki 5% atau lebih saham perusahaan publik?',
   'Anda/Keluarga menduduki/dicalonkan posisi publik/politis (PEP)?',
   'Data yang diberikan benar dan dapat dipertanggungjawabkan?',
@@ -279,7 +279,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
   String _cameraErrorMessage(Object e) {
     final msg = e.toString().toLowerCase();
     if (msg.contains('permission') || msg.contains('denied') || msg.contains('camera_access_denied')) {
-      return 'Izin kamera ditolak. Aktifkan izin Kamera untuk aplikasi ini lewat Pengaturan HP > Aplikasi > Danapathi > Izin.';
+      return 'Izin kamera ditolak. Aktifkan izin Kamera untuk aplikasi ini lewat Pengaturan HP > Aplikasi > Lotus > Izin.';
     }
     return 'Gagal membuka kamera. Coba lagi, atau pastikan aplikasi punya izin kamera di Pengaturan HP.';
   }
@@ -578,7 +578,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
           onPressed: () => context.pop(),
         ),
         title: Text(_stepTitles[_step],
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary, fontFamily: 'Poppins')),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary, fontFamily: 'Inter')),
       ),
       body: SafeArea(
         child: Padding(
@@ -617,7 +617,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
         if (_step > 0 && !_loading)
           TextButton(
             onPressed: () => setState(() => _step--),
-            child: const Text('Kembali', style: TextStyle(color: AppColors.textSecondary, fontFamily: 'Poppins')),
+            child: const Text('Kembali', style: TextStyle(color: AppColors.textSecondary, fontFamily: 'Inter')),
           ),
         const Spacer(),
         Expanded(
@@ -633,7 +633,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
               child: _loading
                   ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5))
                   : Text(_step == 4 ? 'Kirim & Verifikasi' : 'Selanjutnya',
-                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontFamily: 'Poppins')),
+                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontFamily: 'Inter')),
             ),
           ),
         ),
@@ -650,7 +650,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
         onPressed: () => context.go(AppRoutes.main),
-        child: const Text('Ke Dashboard', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontFamily: 'Poppins')),
+        child: const Text('Ke Dashboard', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontFamily: 'Inter')),
       ),
     );
   }
@@ -677,7 +677,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Foto e-KTP', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.textPrimary, fontFamily: 'Poppins')),
+        const Text('Foto e-KTP', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.textPrimary, fontFamily: 'Inter')),
         const SizedBox(height: 6),
         const Text('Ambil foto KTP asli dengan jelas. Data akan terbaca otomatis (OCR) dan mengisi form.',
             style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
@@ -827,7 +827,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
         const SizedBox(height: 8),
         const Divider(color: AppColors.divider),
         const SizedBox(height: 8),
-        const Text('Alamat Kantor', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary, fontFamily: 'Poppins')),
+        const Text('Alamat Kantor', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary, fontFamily: 'Inter')),
         _textField('Negara', _officeCountryCtrl),
         _textField('Kode Pos', _officePostalCtrl, keyboardType: TextInputType.number),
         _textField('Provinsi', _officeProvinceCtrl),
@@ -848,13 +848,13 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
         _dropdown('Pengalaman Investasi', _investmentExperience, _investmentExperienceOptions, (v) => setState(() => _investmentExperience = v)),
         const SizedBox(height: 8),
         const Divider(color: AppColors.divider),
-        const Text('Informasi Tambahan', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary, fontFamily: 'Poppins')),
+        const Text('Informasi Tambahan', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary, fontFamily: 'Inter')),
         const SizedBox(height: 4),
         for (var i = 0; i < _questions.length; i++) _yesNoQuestion('${i + 1}. ${_questions[i]}', _answers[i], (v) => setState(() => _answers[i] = v)),
-        _dropdown('Darimana Anda mengetahui Danapathi?', _knowFrom, _knowFromOptions, (v) => setState(() => _knowFrom = v)),
+        _dropdown('Darimana Anda mengetahui Lotus?', _knowFrom, _knowFromOptions, (v) => setState(() => _knowFrom = v)),
         const SizedBox(height: 8),
         const Divider(color: AppColors.divider),
-        const Text('FATCA Deklarasi', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary, fontFamily: 'Poppins')),
+        const Text('FATCA Deklarasi', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary, fontFamily: 'Inter')),
         const SizedBox(height: 4),
         for (var i = 0; i < _fatca.length; i++) _yesNoQuestion('${i + 1}. ${_fatca[i]}', _fatcaAnswers[i], (v) => setState(() => _fatcaAnswers[i] = v)),
         _yesNoQuestion('Punya residensi/identitas pajak negara lain?', _taxOther, (v) => setState(() => _taxOther = v)),
@@ -867,7 +867,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Persyaratan & Ketentuan', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.textPrimary, fontFamily: 'Poppins')),
+        const Text('Persyaratan & Ketentuan', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.textPrimary, fontFamily: 'Inter')),
         const SizedBox(height: 10),
         Container(
           padding: const EdgeInsets.all(14),
@@ -875,7 +875,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
           decoration: BoxDecoration(border: Border.all(color: AppColors.divider), borderRadius: BorderRadius.circular(14)),
           child: const SingleChildScrollView(
             child: Text(
-              'Persyaratan dan ketentuan ini mengatur hubungan antara PT Danapathi Asset Management selaku '
+              'Persyaratan dan ketentuan ini mengatur hubungan antara PT Lotus Andalan Sekuritas selaku '
               'Manajer Investasi dan Nasabah selaku Pemegang Unit Penyertaan. Pembelian dan penjualan kembali '
               'unit penyertaan diproses sesuai prospektus dan Kontrak Investasi Kolektif (KIK) masing-masing '
               'reksa dana. Transaksi dilaksanakan apabila Nasabah telah memiliki SID dan IFUA atas namanya serta '
@@ -894,7 +894,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
               style: TextStyle(fontSize: 13, color: AppColors.textPrimary)),
         ),
         const Divider(color: AppColors.divider),
-        const Text('Selfie dengan e-KTP', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary, fontFamily: 'Poppins')),
+        const Text('Selfie dengan e-KTP', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary, fontFamily: 'Inter')),
         const SizedBox(height: 4),
         const Text('Foto wajah sambil memegang KTP (dagu & KTP terlihat).', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
         const SizedBox(height: 10),
@@ -914,7 +914,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
           ),
         ),
         const Divider(color: AppColors.divider),
-        const Text('Foto Dokumen', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary, fontFamily: 'Poppins')),
+        const Text('Foto Dokumen', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary, fontFamily: 'Inter')),
         const SizedBox(height: 10),
         Row(children: [
           Expanded(child: _docUploadTile('Foto NPWP', _npwpUploaded, _uploadingNpwp, () => _pickAndUploadDoc('npwp'))),
@@ -922,7 +922,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
           Expanded(child: _docUploadTile('Buku Tabungan / m-banking', _bankBookUploaded, _uploadingBankBook, () => _pickAndUploadDoc('bank_book'))),
         ]),
         const Divider(color: AppColors.divider),
-        const Text('Tanda Tangan & Paraf', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary, fontFamily: 'Poppins')),
+        const Text('Tanda Tangan & Paraf', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary, fontFamily: 'Inter')),
         const SizedBox(height: 10),
         Row(children: [
           Expanded(child: _signaturePad('Tanda Tangan', _sigController, () => _sigController.clear())),
@@ -983,13 +983,13 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
         const SizedBox(height: 8),
         const Center(child: Icon(Icons.check_circle_rounded, color: AppColors.success, size: 56)),
         const SizedBox(height: 12),
-        const Text('Pengajuan Terkirim!', textAlign: TextAlign.center, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.textPrimary, fontFamily: 'Poppins')),
+        const Text('Pengajuan Terkirim!', textAlign: TextAlign.center, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.textPrimary, fontFamily: 'Inter')),
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(color: color.withValues(alpha: 0.10), borderRadius: BorderRadius.circular(16)),
           child: Column(children: [
-            Text('${_verifyResult?['final_score'] ?? 0}', style: TextStyle(fontSize: 44, fontWeight: FontWeight.w800, color: color, fontFamily: 'Poppins')),
+            Text('${_verifyResult?['final_score'] ?? 0}', style: TextStyle(fontSize: 44, fontWeight: FontWeight.w800, color: color, fontFamily: 'Inter')),
             Text(label, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: color)),
           ]),
         ),
@@ -1025,7 +1025,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
 
   Widget _label(String text) => Padding(
         padding: const EdgeInsets.only(bottom: 6),
-        child: Text(text, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textPrimary, fontFamily: 'Poppins')),
+        child: Text(text, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textPrimary, fontFamily: 'Inter')),
       );
 
   Widget _textField(
@@ -1050,7 +1050,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
             inputFormatters: keyboardType == TextInputType.number && maxLength != null
                 ? [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(maxLength)]
                 : (maxLength != null ? [LengthLimitingTextInputFormatter(maxLength)] : null),
-            style: const TextStyle(fontFamily: 'Poppins', fontSize: 14),
+            style: const TextStyle(fontFamily: 'Inter', fontSize: 14),
             decoration: InputDecoration(
               filled: true,
               fillColor: AppColors.surface,
@@ -1073,7 +1073,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           controller: controller,
           onChanged: (v) => onChanged(int.tryParse(v) ?? 0),
-          style: const TextStyle(fontFamily: 'Poppins', fontSize: 14),
+          style: const TextStyle(fontFamily: 'Inter', fontSize: 14),
           decoration: InputDecoration(
             filled: true,
             fillColor: AppColors.surface,
@@ -1111,7 +1111,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
                 const Icon(Icons.calendar_today_outlined, size: 18, color: AppColors.textSecondary),
                 const SizedBox(width: 10),
                 Text(value != null ? DateFormat('dd/MM/yyyy').format(value) : 'DD/MM/YYYY',
-                    style: TextStyle(fontFamily: 'Poppins', fontSize: 14, color: value != null ? AppColors.textPrimary : AppColors.textHint)),
+                    style: TextStyle(fontFamily: 'Inter', fontSize: 14, color: value != null ? AppColors.textPrimary : AppColors.textHint)),
               ]),
             ),
           ),
@@ -1136,11 +1136,11 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
             child: DropdownButtonHideUnderline(
               child: DropdownButton<String>(
                 value: value,
-                hint: const Padding(padding: EdgeInsets.symmetric(horizontal: 14), child: Text('Pilih', style: TextStyle(color: AppColors.textHint, fontFamily: 'Poppins', fontSize: 14))),
+                hint: const Padding(padding: EdgeInsets.symmetric(horizontal: 14), child: Text('Pilih', style: TextStyle(color: AppColors.textHint, fontFamily: 'Inter', fontSize: 14))),
                 isExpanded: true,
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
                 borderRadius: BorderRadius.circular(12),
-                style: const TextStyle(fontSize: 14, color: AppColors.textPrimary, fontFamily: 'Poppins'),
+                style: const TextStyle(fontSize: 14, color: AppColors.textPrimary, fontFamily: 'Inter'),
                 items: options.map((o) => DropdownMenuItem(value: o.$1, child: Text(o.$2))).toList(),
                 onChanged: onChanged,
               ),
@@ -1159,7 +1159,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
         onChanged: (v) => onChanged(v ?? value),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Radio<String>(value: value, activeColor: AppColors.primary, materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
-          Text(label, style: const TextStyle(fontSize: 13, color: AppColors.textPrimary, fontFamily: 'Poppins')),
+          Text(label, style: const TextStyle(fontSize: 13, color: AppColors.textPrimary, fontFamily: 'Inter')),
         ]),
       ),
     );
