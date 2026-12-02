@@ -5,7 +5,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../products/data/product_api.dart';
 import '../../../products/presentation/widgets/fund_widgets.dart';
 
-/// Detail event/promo — GET /events/{code} (mis. LIF-EXTRA-THR).
+/// Detail event/promo — GET /events/{code} (mis. HTM-NASABAH-BARU).
 class EventDetailScreen extends ConsumerWidget {
   final String code;
   const EventDetailScreen({super.key, required this.code});
@@ -102,7 +102,7 @@ class EventDetailScreen extends ConsumerWidget {
             ],
             const SizedBox(height: 16),
             const Text(
-              'Sebutkan kode event di atas saat melakukan pembelian atau menghubungi tim LiF.',
+              'Sebutkan kode event di atas saat melakukan pembelian atau menghubungi tim kami.',
               style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
             ),
           ],

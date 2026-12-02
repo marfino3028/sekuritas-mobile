@@ -13,7 +13,7 @@ import '../../../products/data/product_models.dart';
 import '../../../products/presentation/screens/product_detail_screen.dart';
 import '../../../products/presentation/widgets/fund_widgets.dart';
 
-/// Warna komposisi — sama dengan web demo LiF.
+/// Warna komposisi — sama dengan web demo merek.
 const _palette = [
   Color(0xFF1D5191),
   Color(0xFFE8762E),
@@ -117,7 +117,7 @@ class _NeedKyc extends StatelessWidget {
     return _Empty(
       icon: Icons.verified_user_outlined,
       title: 'Rekening Belum Aktif',
-      text: 'Selesaikan pembukaan rekening online (eKYC) untuk mulai berinvestasi di Reksa Dana LiF.',
+      text: 'Selesaikan pembukaan rekening online (eKYC) untuk mulai berinvestasi di HamzTech Reksa Dana.',
       action: 'Buka Rekening',
       onAction: () => context.push(AppRoutes.riskProfile),
     );

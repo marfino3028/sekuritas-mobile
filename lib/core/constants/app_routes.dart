@@ -19,7 +19,7 @@ class AppRoutes {
   static const transaction = '/main/transaction';
   static const profile = '/main/profile';
 
-  // Produk, konten & info LiF
+  // Produk, konten & info merek
   static const productDetail = '/product/:id';
   static const subscribe = '/product/:id/buy';
   static const articleDetail = '/article/:slug';

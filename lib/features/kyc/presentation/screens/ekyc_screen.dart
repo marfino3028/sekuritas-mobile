@@ -103,10 +103,10 @@ const _knowFromOptions = [
   ('lainnya', 'Lainnya'),
 ];
 const _questions = [
-  'Apakah Anda/Keluarga memiliki rekening reksa dana di LiF?',
-  'Hubungan dengan pemegang saham/Komisaris/Direksi/Karyawan PT LiF Manajemen Investasi?',
-  'Pemegang saham pengendali perusahaan yang punya rekening reksa dana di LiF?',
-  'Punya kendali atas salah satu rekening reksa dana di LiF?',
+  'Apakah Anda/Keluarga memiliki rekening reksa dana di HamzTech?',
+  'Hubungan dengan pemegang saham/Komisaris/Direksi/Karyawan HamzTech Manajer Investasi (Demo)?',
+  'Pemegang saham pengendali perusahaan yang punya rekening reksa dana di HamzTech?',
+  'Punya kendali atas salah satu rekening reksa dana di HamzTech?',
   'Memiliki 5% atau lebih saham perusahaan publik?',
   'Anda/Keluarga menduduki/dicalonkan posisi publik/politis (PEP)?',
   'Data yang diberikan benar dan dapat dipertanggungjawabkan?',
@@ -279,7 +279,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
   String _cameraErrorMessage(Object e) {
     final msg = e.toString().toLowerCase();
     if (msg.contains('permission') || msg.contains('denied') || msg.contains('camera_access_denied')) {
-      return 'Izin kamera ditolak. Aktifkan izin Kamera untuk aplikasi ini lewat Pengaturan HP > Aplikasi > LiF Investasi > Izin.';
+      return 'Izin kamera ditolak. Aktifkan izin Kamera untuk aplikasi ini lewat Pengaturan HP > Aplikasi > HamzTech Reksa Dana > Izin.';
     }
     return 'Gagal membuka kamera. Coba lagi, atau pastikan aplikasi punya izin kamera di Pengaturan HP.';
   }
@@ -851,7 +851,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
         const Text('Informasi Tambahan', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary)),
         const SizedBox(height: 4),
         for (var i = 0; i < _questions.length; i++) _yesNoQuestion('${i + 1}. ${_questions[i]}', _answers[i], (v) => setState(() => _answers[i] = v)),
-        _dropdown('Darimana Anda mengetahui LiF?', _knowFrom, _knowFromOptions, (v) => setState(() => _knowFrom = v)),
+        _dropdown('Darimana Anda mengetahui HamzTech Reksa Dana?', _knowFrom, _knowFromOptions, (v) => setState(() => _knowFrom = v)),
         const SizedBox(height: 8),
         const Divider(color: AppColors.divider),
         const Text('FATCA Deklarasi', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary)),
@@ -875,7 +875,7 @@ class _EkycScreenState extends ConsumerState<EkycScreen> {
           decoration: BoxDecoration(border: Border.all(color: AppColors.divider), borderRadius: BorderRadius.circular(14)),
           child: const SingleChildScrollView(
             child: Text(
-              'Persyaratan dan ketentuan ini mengatur hubungan antara PT LiF Manajemen Investasi selaku '
+              'Persyaratan dan ketentuan ini mengatur hubungan antara HamzTech Manajer Investasi (Demo) selaku '
               'Manajer Investasi dan Nasabah selaku Pemegang Unit Penyertaan. Pembelian dan penjualan kembali '
               'unit penyertaan diproses sesuai prospektus dan Kontrak Investasi Kolektif (KIK) masing-masing '
               'reksa dana. Transaksi dilaksanakan apabila Nasabah telah memiliki SID dan IFUA atas namanya serta '

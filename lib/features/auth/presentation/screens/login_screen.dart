@@ -9,7 +9,7 @@ import '../../../../shared/widgets/primary_button.dart';
 import '../../../info/presentation/widgets/fraud_alert_dialog.dart';
 import '../providers/auth_provider.dart';
 
-/// Login email + password — cara masuk utama member LiF.
+/// Login email + password — cara masuk utama member merek.
 /// POST /auth/login-email → { data: { token, user } }.
 /// Akun yang belum diaktivasi/suspend ditolak server (403). Akun staf
 /// (role != "user") ditolak di sini: staf masuk lewat CMS.

@@ -1,45 +1,44 @@
-/// Konstanta brand PT LiF Manajemen Investasi — teks disamakan dengan web demo
-/// (https://demo.hamztech.my.id). Satu sumber untuk copy yang dipakai lintas layar.
+/// Konstanta merek demo HamzTech Reksa Dana (Manajer Investasi fiktif) — teks disamakan dengan
+/// web demo https://midemo.hamztech.my.id. Nama kelas Lif* dipertahankan dari branch lif.
 class LifBrand {
   LifBrand._();
 
-  static const appName = 'LiF Investasi';
-  static const legalName = 'PT LiF Manajemen Investasi';
-  static const tagline = 'Invest for Your Future LiFe';
-  static const website = 'https://lif-investasi.co.id';
+  static const appName = 'HamzTech Reksa Dana';
+  static const legalName = 'HamzTech Manajer Investasi (Demo)';
+  static const tagline = 'Investasi reksa dana, semudah buka aplikasi';
+  static const website = 'https://hamztech.my.id';
 
-  static const address =
-      'Menara Batavia Lantai 6 Unit 3A Jl. K.H. Mas Mansyur No. 126 Jakarta Pusat, 10220';
-  static const phone = '(021) 2253 5128';
-  static const phoneTel = 'tel:+622122535128';
-  static const email = 'info@lif-investasi.co.id';
-  static const emailMarketing = 'marketing@lif-investasi.co.id';
+  static const address = 'Jakarta, Indonesia';
+  static const phone = '(021) 0000 0000';
+  static const phoneTel = 'tel:+622100000000';
+  static const email = 'demo@hamztech.my.id';
+  static const emailMarketing = 'hamztech.my.id';
   static const hours = '08:30 - 17:00 (Senin - Jum\'at)';
 
-  static const instagram = 'https://www.instagram.com/lif.investasi/';
-  static const linkedin = 'https://www.linkedin.com/in/pt-lif-manajemen-investasi-b161b4347/';
-  static const youtube = 'https://www.youtube.com/@LiFManajemenInvestasi';
+  static const instagram = 'https://hamztech.my.id';
+  static const linkedin = 'https://hamztech.my.id';
+  static const youtube = 'https://hamztech.my.id';
 
   static const ojkStatement =
-      'PT LiF Manajemen Investasi berizin dan diawasi oleh Otoritas Jasa Keuangan (OJK).';
+      'HamzTech Reksa Dana adalah aplikasi demo buatan HamzTech: nama perusahaan, produk, dan '
+      'angka di aplikasi ini fiktif dan bukan penawaran efek.';
   static const riskDisclaimer =
-      'Investasi melalui reksa dana mengandung risiko. Calon investor wajib membaca dan '
-      'memahami prospektus sebelum memutuskan untuk berinvestasi. Kinerja masa lalu tidak '
-      'mencerminkan kinerja di masa mendatang.';
+      'Pada produk nyata: investasi melalui reksa dana mengandung risiko, calon investor wajib '
+      'membaca prospektus, dan kinerja masa lalu tidak mencerminkan kinerja di masa mendatang.';
 
-  static const cmsUrl = 'https://cms.hamztech.my.id';
+  static const cmsUrl = 'https://micms.hamztech.my.id';
   static const staffRejected = 'Akun staf hanya bisa masuk lewat CMS: $cmsUrl';
 
   static const intro =
-      'Manajer Investasi pengelola reksa dana yang berkomitmen membangun masa depan '
-      'finansial yang optimal sesuai dengan tujuan dan kebutuhan Anda.';
+      'Kelola tujuan keuangan Anda bersama Manajer Investasi digital. Buka rekening dari ponsel '
+      'dan mulai berinvestasi dari Rp100 ribu.';
 
-  /// Foto produk per fund_code (aset dibundel).
+  /// Gambar produk per fund_code (aset dibundel).
   static const productPhotos = {
-    'LBP': 'assets/images/produk/lif-bp.jpg',
-    'LTFI': 'assets/images/produk/lif-tfi.jpg',
-    'LMM': 'assets/images/produk/lif-mm.jpg',
-    'LBO': 'assets/images/produk/lif-bo.jpg',
+    'HOP': 'assets/images/produk/hop.jpg',
+    'HPT': 'assets/images/produk/hpt.jpg',
+    'HPU': 'assets/images/produk/hpu.jpg',
+    'HBO': 'assets/images/produk/hbo.jpg',
   };
 
   static String productPhoto(String? fundCode) =>
@@ -52,122 +51,71 @@ class LifBrand {
     LifValue(
       'Integritas',
       'assets/images/ikon/integritas.png',
-      'Kami berkomitmen pada kejujuran, keandalan, dan etika, dengan integritas tinggi untuk '
-          'menjaga kepercayaan, memastikan transparansi, dan melindungi kepentingan Anda.',
+      'Setiap keputusan investasi diambil secara transparan dan dapat dipertanggungjawabkan, '
+          'dengan kepentingan investor sebagai prioritas.',
     ),
     LifValue(
       'Profesional',
       'assets/images/ikon/profesional.png',
-      'Solusi investasi kami mengedepankan keahlian, profesionalisme, dan layanan unggul yang '
-          'disesuaikan dengan kebutuhan Anda, dengan komitmen menjaga kepercayaan dan kenyamanan.',
+      'Portofolio dikelola dengan riset, disiplin, dan pemantauan harian agar sejalan dengan '
+          'tujuan dan profil risiko Anda.',
     ),
     LifValue(
-      'Keamanan & Kenyamanan',
+      'Aman & Praktis',
       'assets/images/ikon/keamanan.png',
-      'Kami melindungi portofolio Anda dengan keamanan maksimal, serta menghadirkan layanan '
-          'fleksibel, mudah, dan ramah untuk memastikan pengalaman investasi yang lancar dan nyaman.',
+      'Buka rekening, bertransaksi, dan pantau portofolio dari ponsel, dengan verifikasi '
+          'identitas dan data yang terlindungi.',
     ),
   ];
 
   // ── Tentang Kami ──────────────────────────────────────────
   static const historyIntro =
-      'PT LiF Manajemen Investasi didirikan oleh lembaga keuangan dan tokoh masyarakat, serta '
-      'mendapatkan izin dari Otoritas Jasa Keuangan (OJK) sebagai Manajer Investasi untuk '
-      'pengelolaan produk investasi di pasar modal.';
+      'HamzTech Reksa Dana adalah contoh platform reksa dana online untuk Manajer Investasi, '
+      'dibangun oleh HamzTech. Nama perusahaan, produk, dan angka di aplikasi ini fiktif.';
   static const history = [
-    LifMilestone(
-      '1994',
-      'Pendirian',
-      'PT Biji Sesawi Finansial dan Sekuritas disingkat dengan nama PT Jisawi Finas yang '
-          'didirikan pada tahun 1994. Pendirian perusahaan ini dipelopori oleh beberapa dana '
-          'pensiun dan tokoh-tokoh Kristiani.',
-    ),
-    LifMilestone(
-      '1995',
-      'Izin Manajer Investasi',
-      'Mendapatkan izin usaha sebagai Manajer Investasi berdasarkan Surat Keputusan Ketua '
-          'BAPEPAM No. 02/PM-MI/1995 tanggal 12 April 1995.',
-    ),
-    LifMilestone(
-      '2016',
-      'Perubahan Pemegang Saham',
-      'Pada tahun 2016, masuk pemegang saham pengendali baru, yaitu PT Corpus Prima Mandiri, '
-          'sehingga perusahaan berganti nama menjadi PT Corpus Kapital Manajemen.',
-    ),
-    LifMilestone(
-      '2023',
-      'Perubahan Pemegang Saham',
-      'Pada tahun 2023, Bapak Oki Widjaja mengambil alih saham PT Corpus Prima Mandiri '
-          'sehingga menjadi Pemegang Saham Pengendali. Pada tahun 2024, nama perusahaan '
-          'berubah menjadi PT LiF Manajemen Investasi.',
-    ),
+    LifMilestone('Langkah 1', 'Daftar & eKYC',
+        'Investor daftar dengan email, foto e-KTP terbaca otomatis, dan wajah diverifikasi AI.'),
+    LifMilestone('Langkah 2', 'Profil Risiko',
+        'Kuesioner profil risiko menentukan produk yang sesuai untuk investor.'),
+    LifMilestone('Langkah 3', 'Transaksi',
+        'Beli, jual, dan pantau portofolio reksa dana dari aplikasi maupun web.'),
+    LifMilestone('Langkah 4', 'Operasional',
+        'Tim Ops & Finance memverifikasi KYC, transaksi, dan mengirim ke S-INVEST dari CMS.'),
   ];
   static const vision =
-      'Menjadikan PT LiF Manajemen Investasi Pengelola Dana yang terpercaya dan profesional.';
+      'Membuat investasi reksa dana mudah dijangkau siapa saja, dengan layanan digital yang aman '
+      'dan transparan.';
   static const missions = [
-    'Menjalankan fungsi Manajer Investasi secara jujur dan terhormat.',
-    'Memberikan layanan jasa terbaik dan adil bagi semua nasabah.',
-    'Menciptakan hubungan kerja yang harmonis dan profesional di dalam dan di luar Perusahaan.',
-    'Secara proaktif memberikan pembelajaran mengenai cara berinvestasi yang benar kepada '
-        'masyarakat umumnya dan nasabah khususnya.',
+    'Pembukaan rekening sepenuhnya online, tanpa tatap muka.',
+    'Informasi produk dan NAB yang jelas dan selalu terbaru.',
+    'Proses operasional yang tercatat dan mudah diaudit.',
+    'Keamanan data investor sebagai prioritas.',
   ];
   static const managementIntro =
-      'PT LiF Manajemen Investasi, sekarang dikelola oleh tim yang terdiri dari '
-      'individu-individu berpengalaman dan berkomitmen, dengan struktur manajemen yang jelas.';
+      'Satu paket untuk investor dan tim internal Manajer Investasi: web investor, CMS '
+      'operasional, dan aplikasi mobile. Semua bisa disesuaikan dengan merek Anda.';
   static const management = [
-    LifPerson(
-      'Oki Widjaja',
-      'Komisaris Utama',
-      'Beliau adalah Sarjana BSc (Hons) in Computer Science of Flinders University, Adelaide, '
-          'South Australia. Pengalaman kerja di beberapa perusahaan sebagai Direktur di PT Toa '
-          'Electronics Pt. Ltd., di Singapura & PT Kharisma Prima Karya di Jakarta, sebagai '
-          'Komisaris di PT Pembina Galindra Electric Co., PT Toa Galva Prima Karya di Jakarta, '
-          'serta Komisaris Utama di PT Galindra Electric Co., di Jakarta dan saat ini menjabat '
-          'sebagai Direktur Utama di PT Galva di Jakarta.',
-    ),
-    LifPerson(
-      'Joseph Puradi Wirakotan',
-      'Komisaris Independen',
-      'Beliau adalah sarjana Matematika dan Ilmu Komputer dari Swinburne University of '
-          'Technology, Melbourne, Australia. Pengalaman kerja beliau mencakup berbagai Bank, '
-          'seperti PT QNB Indonesia, PT HSBC Indonesia, PT Bank Bumi Putera Indonesia, PT Bank '
-          'Bani Internasional Indonesia, PT ABN AMRO Bank, PT Bank Papan Sejahtera, dan '
-          'Citibank N.A. di Jakarta.',
-    ),
-    LifPerson(
-      'Mala Komalasari',
-      'Direktur Utama',
-      'Beliau adalah Sarjana Hukum dari Program Hukum Bisnis Universitas Katolik Parahyangan '
-          '(UNPAR), dan Magister Hukum Bisnis dari Universitas Esa Unggul, serta Doktor dari '
-          'Institut Kristen Borneo. Saat ini menjabat sebagai Direktur Utama di PT LiF '
-          'Manajemen Investasi. Sebelumnya, beliau menjabat sebagai Senior Vice President di '
-          'PT Shinhan Asset Management, PT Mega Capital Indonesia, dan memiliki pengalaman '
-          'selama 19 tahun di perusahaan perbankan di Indonesia.',
-    ),
-    LifPerson(
-      'Rofinus Pardede',
-      'Direktur',
-      'Beliau meraih gelar Sarjana Akuntansi dari Universitas Advent Indonesia (UNAI) Bandung '
-          'dan MBA dari Philippine Christian University (PCU) Manila. Saat ini menjabat sebagai '
-          'Direktur PT LiF Manajemen Investasi, dan sebelumnya bekerja di PT Inter Pacific '
-          'Securities, PT GK Goh Ometraco, PT Mutual International Finance Corporation (MIFC).',
-    ),
+    LifPerson('Web Investor', 'Investor',
+        'Registrasi, eKYC dengan OCR e-KTP dan face match, profil risiko, beli/jual reksa dana, '
+            'portofolio, dan riwayat transaksi.'),
+    LifPerson('CMS Operasional', 'Manajer Investasi',
+        'Verifikasi KYC, persetujuan transaksi, produk dan NAB harian, promo, artikel, serta '
+            'peran Admin, Ops, dan Finance.'),
+    LifPerson('S-INVEST Pembayaran', 'Integrasi',
+        'Pengiriman transaksi ke S-INVEST dan pembayaran online, dengan notifikasi email di '
+            'setiap langkah.'),
+    LifPerson('Aplikasi Mobile', 'Android & iOS',
+        'Aplikasi Flutter dengan fitur yang sama dengan web investor.'),
   ];
 
-  // ── Dialog waspada penipuan ───────────────────────────────
-  static const fraudTitle =
-      'WASPADA PENIPUAN INVESTASI YANG MENGATASNAMAKAN PT LIF MANAJEMEN INVESTASI';
+  // ── Dialog penanda demo (dulu "waspada penipuan") ─────────
+  static const fraudTitle = 'APLIKASI DEMO HAMZTECH';
   static const fraudPoints = [
-    'Jangan berikan informasi identitas pribadi, keuangan, atau perbankan Anda kepada pihak '
-        'yang tidak Anda kenal pasti.',
-    'Jangan sembarang klik tautan, membuka lampiran, atau mengunduh file dari pengirim yang '
-        'tidak Anda kenali.',
-    'Terapkan prinsip kehati-hatian sebelum berinvestasi dan bertransaksi pada alternatif '
-        'investasi apa pun.',
-    'Agar terhindar dari modus penipuan yang mengatasnamakan PT LiF Manajemen Investasi, kami '
-        'himbau untuk mengecek dan menghubungi kontak/akun resmi PT LiF Manajemen Investasi.',
-    'Apabila menemukan akun/nomor kontak tidak resmi yang mengatasnamakan PT LiF Manajemen '
-        'Investasi, harap lapor ke pihak berwenang SATGAS WASPADA INVESTASI OJK dan kepolisian.',
+    'HamzTech Reksa Dana adalah aplikasi contoh untuk presentasi kepada Manajer Investasi.',
+    'Nama perusahaan, produk reksa dana, NAB, dan angka kinerja di aplikasi ini fiktif.',
+    'Transaksi dan pembayaran memakai mode simulasi; tidak ada dana sungguhan yang diproses.',
+    'Gunakan akun demo yang diberikan. Jangan memasukkan data pribadi asli selain untuk mencoba eKYC.',
+    'Platform ini dapat disesuaikan dengan merek dan produk Anda. Info: hamztech.my.id.',
   ];
 }
 

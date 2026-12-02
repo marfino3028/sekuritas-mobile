@@ -28,7 +28,7 @@ class NavChange extends StatelessWidget {
   }
 }
 
-/// Eyebrow oranye + judul seksi, gaya web LiF ("Why Choose Us" / "Layanan ...").
+/// Eyebrow oranye + judul seksi, gaya web merek ("Why Choose Us" / "Layanan ...").
 class SectionTitle extends StatelessWidget {
   final String? eyebrow;
   final String title;

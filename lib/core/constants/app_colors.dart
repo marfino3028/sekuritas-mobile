@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 // ============================================================
-// Design System — PT LiF Manajemen Investasi (sumber: lif-investasi.co.id,
-// lihat sekuritas-infra/DESIGN_LIF.md). Biru LiF untuk tombol/eyebrow/NAB,
+// Design System — HamzTech Manajer Investasi (Demo) (sumber: hamztech.my.id,
+// warna merek hamztech.my.id). Biru untuk tombol/eyebrow/NAB,
 // oranye (titik "i" di logo) untuk CTA & label kategori, navy untuk
 // splash/header gelap. Nama field dipertahankan agar seluruh screen ikut berubah.
 // ============================================================
@@ -10,23 +10,23 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  // Brand primary — biru LiF
-  static const primary = Color(0xFF1D5191);
-  static const primaryDark = Color(0xFF1A4882); // pressed
-  static const primaryLight = Color(0xFF4A73A7);
-  static const primarySoft = Color(0xFFD1DCE9);
+  // Brand primary — biru merek
+  static const primary = Color(0xFF1673FF);
+  static const primaryDark = Color(0xFF0F5FD9); // pressed
+  static const primaryLight = Color(0xFF6FA6FF);
+  static const primarySoft = Color(0xFFCFE1FF);
 
-  // Accent — oranye LiF (CTA "Buka Rekening", label kategori)
-  static const accent = Color(0xFFE8762E);
-  static const accentHover = Color(0xFFEA8342);
-  static const accentLight = Color(0xFFEC9157);
+  // Accent — oranye merek (CTA "Buka Rekening", label kategori)
+  static const accent = Color(0xFFFF6A00);
+  static const accentHover = Color(0xFFFF8526);
+  static const accentLight = Color(0xFFFF9F52);
 
   // "Premium" accent — oranye
-  static const gold = Color(0xFFE8762E);
-  static const goldLight = Color(0xFFFBE3D3);
+  static const gold = Color(0xFFFF6A00);
+  static const goldLight = Color(0xFFFFF1E6);
 
   // Secondary — oranye (ColorScheme.secondary)
-  static const secondary = Color(0xFFE8762E);
+  static const secondary = Color(0xFFFF6A00);
 
   // Backgrounds
   static const background = Color(0xFFF9FAFB);
@@ -34,11 +34,11 @@ class AppColors {
   static const surfaceVariant = Color(0xFFF3F4F6);
   static const simulation = Color(0xFFEBF5FF); // latar hasil simulasi
 
-  // Dark sections (splash/header gelap) — navy footer LiF
-  static const navy = Color(0xFF0B203A);
-  static const darkBg = Color(0xFF0B203A);
-  static const darkBg2 = Color(0xFF13305A);
-  static const darkSurface = Color(0xFF1D5191);
+  // Dark sections (splash/header gelap) — navy footer merek
+  static const navy = Color(0xFF071A3D);
+  static const darkBg = Color(0xFF071A3D);
+  static const darkBg2 = Color(0xFF0B3D91);
+  static const darkSurface = Color(0xFF1673FF);
 
   // Status
   static const error = Color(0xFFD21818);
@@ -70,16 +70,16 @@ class AppColors {
   static const badgeSuccess = Color(0xFFE7F5E1);
   static const badgeSuccessText = Color(0xFF2E7F12);
   static const badgeInfo = Color(0xFFEBF5FF);
-  static const badgeInfoText = Color(0xFF1D5191);
+  static const badgeInfoText = Color(0xFF1673FF);
 
-  // Gradient stops — navy -> biru LiF
-  static const gradientStart = Color(0xFF0B203A);
-  static const gradientMid = Color(0xFF13305A);
-  static const gradientEnd = Color(0xFF1D5191);
+  // Gradient stops — navy -> biru merek
+  static const gradientStart = Color(0xFF071A3D);
+  static const gradientMid = Color(0xFF0B3D91);
+  static const gradientEnd = Color(0xFF1673FF);
 
   // Bottom nav
   static const navUnselected = Color(0xFF9CA3AF);
-  static const navSelected = Color(0xFF1D5191);
+  static const navSelected = Color(0xFF1673FF);
 
   // Glassmorphism
   static const glassWhite = Color(0x1AFFFFFF);

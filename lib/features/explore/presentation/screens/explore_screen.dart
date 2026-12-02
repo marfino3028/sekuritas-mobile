@@ -9,7 +9,7 @@ import '../../../products/data/product_models.dart';
 import '../../../products/presentation/screens/product_detail_screen.dart';
 import '../../../products/presentation/widgets/fund_widgets.dart';
 
-/// Daftar reksa dana LiF — GET /products, filter jenis + pencarian.
+/// Daftar reksa dana merek — GET /products, filter jenis + pencarian.
 class ExploreScreen extends ConsumerStatefulWidget {
   const ExploreScreen({super.key});
 
@@ -76,7 +76,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Reksa Dana LiF',
+                          'Reksa Dana HamzTech',
                           style: TextStyle(
                             fontSize: 26,
                             fontWeight: FontWeight.w700,

@@ -186,7 +186,7 @@ class ProfileScreen extends ConsumerWidget {
                           Expanded(
                             child: Text(
                               auth.kycCompleted
-                                  ? 'Rekening reksa dana LiF Anda aktif'
+                                  ? 'Rekening reksa dana Anda aktif'
                                   : 'Rekening belum aktif — selesaikan pembukaan rekening online',
                               style: TextStyle(
                                 fontSize: 13,
@@ -228,9 +228,9 @@ class ProfileScreen extends ConsumerWidget {
 
                   const SizedBox(height: 16),
 
-                  // Tentang LiF
+                  // Tentang merek
                   _SectionCard(
-                    title: 'Tentang LiF',
+                    title: 'Tentang HamzTech',
                     children: [
                       _SettingsItem(
                         icon: Icons.apartment_outlined,

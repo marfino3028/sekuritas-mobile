@@ -58,7 +58,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    // Splash LiF: navy footer + logo putih + tagline, disamakan dengan splash native.
+    // Splash merek: navy footer + logo putih + tagline, disamakan dengan splash native.
     return Scaffold(
       backgroundColor: AppColors.navy,
       body: SafeArea(

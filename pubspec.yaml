@@ -1,5 +1,5 @@
 name: sekuritas_demo
-description: LiF Investasi — aplikasi reksa dana PT LiF Manajemen Investasi (demo)
+description: HamzTech Reksa Dana — aplikasi demo reksa dana untuk Manajer Investasi (HamzTech)
 publish_to: 'none'
 version: 2.1.12+222
 
@@ -68,7 +68,7 @@ dev_dependencies:
   riverpod_lint: ^2.3.10
   flutter_launcher_icons: ^0.13.1
 
-# Ikon launcher aplikasi (ikon "LiF" 1024x1024). Generate dengan:
+# Ikon launcher aplikasi (logo HamzTech 1024x1024). Generate dengan:
 #   flutter pub get && dart run flutter_launcher_icons
 flutter_launcher_icons:
   android: true
@@ -80,13 +80,13 @@ flutter_launcher_icons:
   adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: "assets/images/app_icon_foreground.png"
 
-# Splash native (sebelum Flutter jalan): navy LiF + logo putih. Generate dengan:
+# Splash native (sebelum Flutter jalan): navy + logo putih. Generate dengan:
 #   dart run flutter_native_splash:create
 flutter_native_splash:
-  color: "#0B203A"
+  color: "#071A3D"
   image: assets/images/logo_white.png
   android_12:
-    color: "#0B203A"
+    color: "#071A3D"
     image: assets/images/app_icon_foreground.png
     icon_background_color: "#FFFFFF"
   web: false

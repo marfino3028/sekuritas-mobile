@@ -6,10 +6,10 @@ import '../constants/app_colors.dart';
 class AppTheme {
   AppTheme._();
 
-  /// Jost = pengganti Futura Bk BT (font situs LiF, lisensi komersial).
+  /// Jost = font sans bebas (OFL).
   static String get fontFamily => GoogleFonts.jost().fontFamily!;
 
-  /// Judul LiF memakai letterSpacing positif ≈ 0.025 × fontSize.
+  /// Judul merek memakai letterSpacing positif ≈ 0.025 × fontSize.
   static double tracking(double fontSize) => fontSize * 0.025;
 
   static TextStyle _t(double size, FontWeight weight, [Color? color]) => TextStyle(

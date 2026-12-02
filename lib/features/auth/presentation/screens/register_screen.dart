@@ -123,7 +123,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Logo LiF versi putih di atas header navy
+                          // Logo merek versi putih di atas header navy
                           Image.asset(
                             'assets/images/logo_white.png',
                             height: 56,

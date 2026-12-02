@@ -12,7 +12,7 @@ import '../../../products/data/product_api.dart';
 import '../../../products/data/product_models.dart';
 import '../../../products/presentation/widgets/fund_widgets.dart';
 
-/// Beranda LiF — mengikuti web demo: NAB "As of", Why Choose Us, kartu foto
+/// Beranda merek — mengikuti web demo: NAB "As of", Why Choose Us, kartu foto
 /// produk, banner Buka Rekening Online, event & promo, artikel terbaru.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -643,7 +643,7 @@ class _EventStrip extends ConsumerWidget {
       children: [
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
-          child: SectionTitle(eyebrow: 'Event & Promo', title: 'Promo & Kegiatan LiF'),
+          child: SectionTitle(eyebrow: 'Event & Promo', title: 'Promo & Kegiatan'),
         ),
         const SizedBox(height: 12),
         SizedBox(

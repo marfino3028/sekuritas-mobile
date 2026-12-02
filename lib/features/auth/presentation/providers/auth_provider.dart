@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 enum AuthStatus { unknown, authenticated, unauthenticated }
 
 /// Key SharedPreferences: dialog "Waspada Penipuan" sudah di-"Saya Mengerti".
-const fraudAckKey = 'lif_fraud_ack';
+const fraudAckKey = 'hamztech_demo_ack';
 
 /// Aplikasi mobile khusus member; role staf (super_admin/admin/admin_ops/finance) ditolak.
 bool isMemberRole(Object? role) => role == null || role == 'user';

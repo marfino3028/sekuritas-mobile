@@ -1,4 +1,4 @@
-// Model data API sekuritas (versi LiF). Parser sengaja toleran: angka dari API
+// Model data API sekuritas (versi merek). Parser sengaja toleran: angka dari API
 // kadang string ("2155.8876"), dan beberapa field punya alias antar endpoint.
 
 double? _num(dynamic v) {

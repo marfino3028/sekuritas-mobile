@@ -28,7 +28,7 @@ class AboutScreen extends StatelessWidget {
                   const Align(
                     alignment: Alignment(0, 0.6),
                     child: Text(
-                      'LIF MANAJEMEN INVESTASI',
+                      'HAMZTECH REKSA DANA',
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -45,7 +45,7 @@ class AboutScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
             sliver: SliverList.list(
               children: [
-                const _Heading('Sejarah Singkat'),
+                const _Heading('Cara Kerja Platform'),
                 const _Body(LifBrand.historyIntro),
                 const SizedBox(height: 14),
                 for (final m in LifBrand.history) _Milestone(m),
@@ -70,7 +70,7 @@ class AboutScreen extends StatelessWidget {
                     ),
                   ),
                 const SizedBox(height: 20),
-                const _Heading('Manajemen'),
+                const _Heading('Yang Ada di Platform Ini'),
                 const _Body(LifBrand.managementIntro),
                 const SizedBox(height: 12),
                 for (final p in LifBrand.management) _PersonCard(p),
